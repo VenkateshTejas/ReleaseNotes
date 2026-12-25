@@ -1,51 +1,51 @@
-Issue ID,Issue Key,Issue Type,Summary,Description,Priority,Status,Fix Version,Labels,Parent
-201,MOB-1,Epic,Offline mode,The app keeps working without a connection. Asked for by mobile hairdressers and home-visit nurses.,High,Done,5.1.0,,
-202,MOB-2,Epic,Tablet version,Use the extra space for a week view.,Medium,To Do,,,
-203,MOB-3,Story,Change the app icon colour,Six choices.,Low,To Do,,,
-204,MOB-4,Story,Two-column layout on tablets,"List on the left, details on the right.",Medium,To Do,,,202
-205,MOB-5,Story,Watch app,Show the next appointment on a watch.,Low,To Do,,,
-206,MOB-6,Task,Update the store screenshots,They still showed version 4.,Low,Done,,,
-207,MOB-7,Story,Add photos to a client's profile,Up to 20 for each client.,High,In Progress,5.2.0,,
-208,MOB-8,Task,Test with a screen reader,On both kinds of phone.,Medium,To Do,,,
-209,MOB-9,Story,Call or text a client from an appointment,Tap the phone number.,Medium,Done,5.0.0,,
-210,MOB-10,Story,See the whole team's day,Only your own appointments are shown now.,Medium,To Do,,,
-211,MOB-11,Task,Stop supporting iOS 16,This version needs iOS 17 or later. People on iOS 16 keep version 5.0 but won't get updates.,High,Done,5.1.0,,
-212,MOB-12,Task,Sign Android builds with the new certificate,The old certificate ends on February 28. Build machines need the new file before the release build.,High,Done,5.1.0,internal-only,
-213,MOB-13,Bug,Time picker jumps by 10 minutes,Should follow the calendar setting.,Low,To Do,,,
-214,MOB-14,Bug,Notification sound plays twice,When the app is open on two phones.,Medium,To Do,5.2.0,,
-215,MOB-15,Story,Choose which notifications you get,"Turn new bookings, changes, cancellations and payments on or off separately. All are on by default.",Medium,Done,5.1.0,,
-216,MOB-16,Task,Remove the old analytics library,Events now go through the shared tracker. Check the dashboard for a day after release.,Medium,Done,5.1.0,internal-only,
-217,MOB-17,Bug,Extra space under the keyboard,Only on phones with a notch.,Low,Done,5.0.0,,
-218,MOB-18,Bug,App closes when attaching a large photo,Photos over about 12 MB used too much memory. They are now made smaller before upload.,Highest,Done,5.1.0,,
-219,MOB-19,Story,Take payments offline,Needs a decision about risk.,Medium,To Do,5.2.0,,201
-220,MOB-20,Story,Take a payment in the app,Works with the small card reader.,High,Done,5.0.0,,
-221,MOB-21,Bug,Calendar opens on the wrong week on older Android phones,Affected Android 11 and 12 when the week starts on Sunday.,High,Done,5.1.0,,
-222,MOB-22,Bug,Text is cut off with the largest font size,On the payment screen.,Low,To Do,,,
-223,MOB-23,Story,Sign in with a fingerprint or face,Turn it on in Profile > Security. The PIN still works.,High,Done,5.1.0,,
-224,MOB-24,Story,Show when the app is offline,A grey bar at the top says when the app last connected.,Medium,Done,,,201
-225,MOB-25,Story,Home screen widget for the next appointment,Works on Android. The iPhone version isn't ready.,Low,In Progress,5.1.0,,
-226,MOB-26,Story,See today's appointments without a connection,The app saves today and the next two days each time it connects.,High,Done,5.1.0,,201
-227,MOB-27,Story,Scan a business card to add a client,"Read the name, phone and email.",Medium,To Do,5.2.0,,
-228,MOB-28,Bug,Search box loses focus after one letter,Seen once on an old tablet.,Low,To Do,,,
-229,MOB-29,Story,Dark mode,"Follows the phone's setting, or can be set in Profile > Display.",Medium,Done,5.1.0,,
-230,MOB-30,Story,Drag an appointment to a new time,Tablet only at first.,Low,To Do,5.2.0,,202
-231,MOB-31,Bug,Scrolling stops in long client lists,The list froze after about 500 clients.,Medium,Done,5.1.0,,
-232,MOB-32,Bug,Battery drain when location is on,About 8 percent an hour.,High,In Progress,,,
-233,MOB-33,Bug,Back button closes the app from the client page,Should go back to the list.,Medium,To Do,,,
-234,MOB-34,Task,Write help pages for the app,Start with signing in and offline use.,Low,To Do,,,
-235,MOB-35,Task,Remove unused feature flags,Eleven flags are always on.,Low,To Do,,internal-only,
-236,MOB-36,Story,Record notes by voice,Turn speech into text.,Medium,To Do,,,
-237,MOB-37,Story,Write notes offline and send them later,"Notes are kept on the phone and sent when it reconnects. If someone else edited the same note, both versions are kept.",High,Done,5.1.0,,201
-238,MOB-38,Bug,Search ignores names with accents,Searching Zoe now also finds the accented spelling.,Medium,Done,5.0.0,,
-239,MOB-39,Story,Share an appointment as an image,For social media.,Low,To Do,,,
-240,MOB-40,Story,Use the app in Portuguese,Asked for by customers in Brazil.,Medium,To Do,,,
-241,MOB-41,Task,Make the app download smaller,From 92 MB to 61 MB.,Medium,Done,5.0.0,,
-242,MOB-42,Story,Directions to a home visit,Open the address in the phone's map app.,Medium,To Do,,,
-243,MOB-43,Task,Run app tests on real phones every night,Eight phones in the test lab.,Medium,In Progress,,internal-only,
-244,MOB-44,Bug,Signed out after every update,People had to enter their password again each time.,High,Done,5.0.0,,
-245,MOB-45,Task,Open the app faster,Start time on a mid-range phone went from 4 seconds to 1.5 seconds.,Medium,Done,5.1.0,,
-246,MOB-46,Bug,Wrong icon for cancelled appointments,Used the icon for completed ones.,Low,Done,,,
-247,MOB-47,Bug,Photos upload sideways,When taken in landscape.,Medium,To Do,,,
-248,MOB-48,Story,Swipe to mark a client as arrived,Swipe right on the appointment.,Medium,In Progress,,,
-249,MOB-49,Sub-task,Ask for the PIN after five failed tries,Applies to fingerprint and face.,High,Done,5.1.0,,223
-250,MOB-50,Sub-task,Turn off fingerprint sign-in from the website,For a lost phone.,Low,To Do,,,223
+Issue ID,Issue Key,Issue Type,Summary,Description,Priority,Status,Fix Version,Labels,Parent,Created,Status Changed
+201,MOB-1,Epic,Offline mode,The app keeps working without a connection. Asked for by mobile hairdressers and home-visit nurses.,High,Done,5.1.0,,,2026-06-16,2026-12-15
+202,MOB-2,Epic,Tablet version,Use the extra space for a week view.,Medium,To Do,,,,2026-05-14,2026-05-14
+203,MOB-3,Story,Change the app icon colour,Six choices.,Low,To Do,,,,2026-09-18,2026-09-18
+204,MOB-4,Story,Two-column layout on tablets,"List on the left, details on the right.",Medium,To Do,,,202,2026-09-21,2026-09-21
+205,MOB-5,Story,Watch app,Show the next appointment on a watch.,Low,To Do,,,,2026-09-22,2026-09-22
+206,MOB-6,Task,Update the store screenshots,They still showed version 4.,Low,Done,,,,2026-07-29,2026-09-07
+207,MOB-7,Story,Add photos to a client's profile,Up to 20 for each client.,High,In Progress,5.2.0,,,2026-11-09,2026-12-09
+208,MOB-8,Task,Test with a screen reader,On both kinds of phone.,Medium,To Do,,,,2026-09-23,2026-09-23
+209,MOB-9,Story,Call or text a client from an appointment,Tap the phone number.,Medium,Done,5.0.0,,,2026-08-11,2026-10-08
+210,MOB-10,Story,See the whole team's day,Only your own appointments are shown now.,Medium,To Do,,,,2026-06-16,2026-06-16
+211,MOB-11,Task,Stop supporting iOS 16,This version needs iOS 17 or later. People on iOS 16 keep version 5.0 but won't get updates.,High,Done,5.1.0,,,2026-10-01,2026-11-30
+212,MOB-12,Task,Sign Android builds with the new certificate,The old certificate ends on February 28. Build machines need the new file before the release build.,High,Done,5.1.0,internal-only,,2026-10-15,2026-12-17
+213,MOB-13,Bug,Time picker jumps by 10 minutes,Should follow the calendar setting.,Low,To Do,,,,2026-04-23,2026-04-23
+214,MOB-14,Bug,Notification sound plays twice,When the app is open on two phones.,Medium,To Do,5.2.0,,,2026-12-12,2026-12-12
+215,MOB-15,Story,Choose which notifications you get,"Turn new bookings, changes, cancellations and payments on or off separately. All are on by default.",Medium,Done,5.1.0,,,2026-10-13,2026-11-16
+216,MOB-16,Task,Remove the old analytics library,Events now go through the shared tracker. Check the dashboard for a day after release.,Medium,Done,5.1.0,internal-only,,2026-10-15,2026-11-20
+217,MOB-17,Bug,Extra space under the keyboard,Only on phones with a notch.,Low,Done,5.0.0,,,2026-08-20,2026-10-28
+218,MOB-18,Bug,App closes when attaching a large photo,Photos over about 12 MB used too much memory. They are now made smaller before upload.,Highest,Done,5.1.0,,,2026-12-01,2026-12-16
+219,MOB-19,Story,Take payments offline,Needs a decision about risk.,Medium,To Do,5.2.0,,201,2026-06-16,2026-06-16
+220,MOB-20,Story,Take a payment in the app,Works with the small card reader.,High,Done,5.0.0,,,2026-09-29,2026-10-29
+221,MOB-21,Bug,Calendar opens on the wrong week on older Android phones,Affected Android 11 and 12 when the week starts on Sunday.,High,Done,5.1.0,,,2026-10-07,2026-11-24
+222,MOB-22,Bug,Text is cut off with the largest font size,On the payment screen.,Low,To Do,,,,2026-09-04,2026-09-04
+223,MOB-23,Story,Sign in with a fingerprint or face,Turn it on in Profile > Security. The PIN still works.,High,Done,5.1.0,,,2026-06-09,2026-12-10
+224,MOB-24,Story,Show when the app is offline,A grey bar at the top says when the app last connected.,Medium,Done,,,201,2026-10-13,2026-12-15
+225,MOB-25,Story,Home screen widget for the next appointment,Works on Android. The iPhone version isn't ready.,Low,In Progress,5.1.0,,,2026-11-02,2026-11-18
+226,MOB-26,Story,See today's appointments without a connection,The app saves today and the next two days each time it connects.,High,Done,5.1.0,,201,2026-10-21,2026-12-01
+227,MOB-27,Story,Scan a business card to add a client,"Read the name, phone and email.",Medium,To Do,5.2.0,,,2026-11-02,2026-11-02
+228,MOB-28,Bug,Search box loses focus after one letter,Seen once on an old tablet.,Low,To Do,,,,2026-11-04,2026-11-04
+229,MOB-29,Story,Dark mode,"Follows the phone's setting, or can be set in Profile > Display.",Medium,Done,5.1.0,,,2026-09-21,2026-11-25
+230,MOB-30,Story,Drag an appointment to a new time,Tablet only at first.,Low,To Do,5.2.0,,202,2026-05-14,2026-05-14
+231,MOB-31,Bug,Scrolling stops in long client lists,The list froze after about 500 clients.,Medium,Done,5.1.0,,,2026-10-27,2026-11-19
+232,MOB-32,Bug,Battery drain when location is on,About 8 percent an hour.,High,In Progress,,,,2026-10-13,2026-12-01
+233,MOB-33,Bug,Back button closes the app from the client page,Should go back to the list.,Medium,To Do,,,,2026-07-15,2026-07-15
+234,MOB-34,Task,Write help pages for the app,Start with signing in and offline use.,Low,To Do,,,,2026-11-02,2026-11-02
+235,MOB-35,Task,Remove unused feature flags,Eleven flags are always on.,Low,To Do,,internal-only,,2026-03-13,2026-03-13
+236,MOB-36,Story,Record notes by voice,Turn speech into text.,Medium,To Do,,,,2026-06-15,2026-06-15
+237,MOB-37,Story,Write notes offline and send them later,"Notes are kept on the phone and sent when it reconnects. If someone else edited the same note, both versions are kept.",High,Done,5.1.0,,201,2026-10-28,2026-12-14
+238,MOB-38,Bug,Search ignores names with accents,Searching Zoe now also finds the accented spelling.,Medium,Done,5.0.0,,,2026-09-18,2026-10-14
+239,MOB-39,Story,Share an appointment as an image,For social media.,Low,To Do,,,,2026-04-17,2026-04-17
+240,MOB-40,Story,Use the app in Portuguese,Asked for by customers in Brazil.,Medium,To Do,,,,2026-07-13,2026-07-13
+241,MOB-41,Task,Make the app download smaller,From 92 MB to 61 MB.,Medium,Done,5.0.0,,,2026-10-16,2026-10-28
+242,MOB-42,Story,Directions to a home visit,Open the address in the phone's map app.,Medium,To Do,,,,2026-05-26,2026-05-26
+243,MOB-43,Task,Run app tests on real phones every night,Eight phones in the test lab.,Medium,In Progress,,internal-only,,2026-10-13,2026-11-30
+244,MOB-44,Bug,Signed out after every update,People had to enter their password again each time.,High,Done,5.0.0,,,2026-09-28,2026-10-19
+245,MOB-45,Task,Open the app faster,Start time on a mid-range phone went from 4 seconds to 1.5 seconds.,Medium,Done,5.1.0,,,2026-11-10,2026-12-18
+246,MOB-46,Bug,Wrong icon for cancelled appointments,Used the icon for completed ones.,Low,Done,,,,2026-07-28,2026-09-22
+247,MOB-47,Bug,Photos upload sideways,When taken in landscape.,Medium,To Do,,,,2026-12-16,2026-12-16
+248,MOB-48,Story,Swipe to mark a client as arrived,Swipe right on the appointment.,Medium,In Progress,,,,2026-11-26,2026-12-15
+249,MOB-49,Sub-task,Ask for the PIN after five failed tries,Applies to fingerprint and face.,High,Done,5.1.0,,223,2026-11-24,2026-12-10
+250,MOB-50,Sub-task,Turn off fingerprint sign-in from the website,For a lost phone.,Low,To Do,,,223,2026-06-09,2026-06-09

@@ -1,0 +1,87 @@
+{
+  "summary": "Offline mode is finished. This was the biggest piece of release 5.1.0. Mobile hairdressers and home-visit nurses can now keep working with no connection, and their notes are sent once the phone reconnects. A crash when attaching large photos is fixed, and the app now opens in 1.5 seconds instead of 4. Two things need watching. The home screen widget is the only unfinished work in 5.1.0, which is due January 15, and its iPhone version isn't ready. A high-priority battery drain bug has been open for over two weeks and isn't assigned to a release.",
+  "open_questions": [
+    "Will release 5.1.0 ship with an Android-only widget, wait for the iPhone version, or drop the widget from this release?",
+    "When is the battery drain fix expected, and which release will it go into?",
+    "Is there a target release for the nightly tests on real phones?"
+  ],
+  "needs_attention": [
+    {
+      "title": "Home screen widget holding up release 5.1.0",
+      "description": "The widget that shows the next appointment is the only unfinished ticket in 5.1.0, which is due January 15. It has been in progress for 30 days. It works on Android, but the iPhone version isn't ready. Someone needs to decide whether to wait for it, ship it on Android only, or move it to a later release.",
+      "tickets": [
+        "MOB-25"
+      ]
+    },
+    {
+      "title": "Battery drain when location is on",
+      "description": "This high-priority bug drains the battery by about 8 percent an hour when location is turned on. It has been in progress for 17 days and isn't assigned to any release.",
+      "tickets": [
+        "MOB-32"
+      ]
+    }
+  ],
+  "finished": [
+    {
+      "title": "Offline mode",
+      "description": "The app now keeps working with no connection. A grey bar at the top shows when the app last connected. Notes written offline are stored on the phone and sent when it reconnects. If someone else edited the same note in the meantime, both versions are kept.",
+      "tickets": [
+        "MOB-1",
+        "MOB-24",
+        "MOB-37"
+      ]
+    },
+    {
+      "title": "Crash when attaching large photos fixed",
+      "description": "The app used to close when someone attached a photo over about 12 MB, because it ran out of memory. Photos are now made smaller before they upload.",
+      "tickets": [
+        "MOB-18"
+      ]
+    },
+    {
+      "title": "Faster app start",
+      "description": "On a mid-range phone, the app now opens in 1.5 seconds instead of 4.",
+      "tickets": [
+        "MOB-45"
+      ]
+    },
+    {
+      "title": "Android builds signed with the new certificate",
+      "description": "This is internal work. Android builds are now signed with a new certificate, the digital file that proves an app update comes from us. The old certificate ends on February 28, so this had to be in place before the release build.",
+      "tickets": [
+        "MOB-12"
+      ]
+    }
+  ],
+  "in_progress": [
+    {
+      "title": "Photos on a client's profile",
+      "description": "Users will be able to add up to 20 photos to each client's profile. This is planned for release 5.2.0. It has been in progress for 9 days.",
+      "tickets": [
+        "MOB-7"
+      ]
+    },
+    {
+      "title": "Swipe to mark a client as arrived",
+      "description": "Swiping right on an appointment will mark the client as arrived. Work started this week.",
+      "tickets": [
+        "MOB-48"
+      ]
+    },
+    {
+      "title": "Nightly tests on real phones",
+      "description": "This is internal work. App tests will run every night on eight real phones in the test lab. It has been in progress for 18 days.",
+      "tickets": [
+        "MOB-43"
+      ]
+    },
+    {
+      "title": "Home screen widget and battery drain fix",
+      "description": "Both are still in progress. See the attention section for details.",
+      "tickets": [
+        "MOB-25",
+        "MOB-32"
+      ]
+    }
+  ]
+}

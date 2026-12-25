@@ -1,0 +1,118 @@
+{
+  "summary": "Two big features for release 3.2.0 are done this week. Clients can now move their own appointments online, and staff calendars now sync both ways with Google Calendar and Outlook. A top-priority double-booking bug is fixed, and the week view now opens much faster for large teams. Only one ticket is left for 3.2.0, which is due January 15: staff photos on the booking page. It has been stuck for four weeks, waiting on image resizing.",
+  "open_questions": [
+    "Will staff photos be ready for 3.2.0 on January 15, or will they move to a later release?",
+    "When is the next maintenance window for the database upgrade?",
+    "Will the staff email about moved appointments ship in 3.2.0 with online rescheduling? Its ticket has no release set.",
+    "Who is choosing the text message provider, and by when?",
+    "Is anyone looking into why emails to some work addresses go to spam?"
+  ],
+  "needs_attention": [
+    {
+      "title": "Staff photos are the last open item for 3.2.0",
+      "description": "This is the only unfinished ticket in release 3.2.0, which is due January 15. It has been in progress for 28 days and is waiting on image resizing. Someone needs to decide whether to finish it in time or move it to a later release.",
+      "tickets": [
+        "BOOK-25"
+      ]
+    },
+    {
+      "title": "Database upgrade waiting on a maintenance window",
+      "description": "The database upgrade has been in progress for 24 days. It is planned for the next maintenance window, but the tickets give no date for it.",
+      "tickets": [
+        "BOOK-20"
+      ]
+    },
+    {
+      "title": "Text reminders need a provider",
+      "description": "Text message reminders are planned for release 3.3.0 and have been in progress for 18 days. The work needs a text message provider, and the tickets don't say one has been chosen.",
+      "tickets": [
+        "BOOK-43"
+      ]
+    },
+    {
+      "title": "Emails going to spam for some customers",
+      "description": "A new report says emails to some work addresses land in spam. Four customers have reported it. Nobody has started on it yet.",
+      "tickets": [
+        "BOOK-40"
+      ]
+    }
+  ],
+  "finished": [
+    {
+      "title": "Online rescheduling for clients",
+      "description": "Clients can now move their own appointment without calling the front desk. About a third of support calls are about moving appointments. The staff member gets an email with the old and new time, and can turn it off in their profile.",
+      "tickets": [
+        "BOOK-1",
+        "BOOK-28"
+      ]
+    },
+    {
+      "title": "Two-way calendar sync",
+      "description": "Events added in Google Calendar or Outlook now block that time in Booking, and deleting them opens the slot again. Changes arrive within five minutes. Staff connect their calendar in Profile > Calendars, which also shows the last sync time and any error.",
+      "tickets": [
+        "BOOK-12",
+        "BOOK-49",
+        "BOOK-50"
+      ]
+    },
+    {
+      "title": "Double booking fixed",
+      "description": "If two clients confirmed the same slot within about a second, both bookings used to be accepted. Now the second client is asked to choose another time.",
+      "tickets": [
+        "BOOK-32"
+      ]
+    },
+    {
+      "title": "Faster week view for large teams",
+      "description": "With 40 or more staff, the week view used to take about 6 seconds to open. It now takes under 1 second.",
+      "tickets": [
+        "BOOK-39"
+      ]
+    },
+    {
+      "title": "Email provider keys replaced",
+      "description": "This is internal work. Engineering put new access keys for the email provider in the secure store where such keys are kept. The old keys stop working on January 31.",
+      "tickets": [
+        "BOOK-48"
+      ]
+    }
+  ],
+  "in_progress": [
+    {
+      "title": "Calendar not refreshing after a cancellation",
+      "description": "This is a high-priority bug. After a cancellation, the slot stays grey until the page is reloaded. Work started two days ago.",
+      "tickets": [
+        "BOOK-30"
+      ]
+    },
+    {
+      "title": "Rooms and equipment",
+      "description": "This work will stop two bookings from using the same room.",
+      "tickets": [
+        "BOOK-31"
+      ]
+    },
+    {
+      "title": "Text message reminders",
+      "description": "Reminders will be sent by text as well as by email. The work needs a provider.",
+      "tickets": [
+        "BOOK-43"
+      ]
+    },
+    {
+      "title": "Booking page updates",
+      "description": "The old icon set on the booking page is being replaced for release 3.3.0. Separately, staff photos will let clients see who they are booking with. The photos are waiting on image resizing.",
+      "tickets": [
+        "BOOK-3",
+        "BOOK-25"
+      ]
+    },
+    {
+      "title": "Database upgrade",
+      "description": "This is internal work to move the database to the next version. It is planned for the next maintenance window.",
+      "tickets": [
+        "BOOK-20"
+      ]
+    }
+  ]
+}

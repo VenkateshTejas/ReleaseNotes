@@ -1,0 +1,65 @@
+{
+  "summary": "Release 2.4.0 was due on December 18. Six of its seven tickets are done, including bulk editing, low-stock email alerts and much faster search on large catalogues. The supplier price history chart is still unfinished after 23 days of work, so someone needs to decide whether 2.4.0 ships without it or waits. All users will be signed out once when the session change in this release goes live, so support should be ready.",
+  "open_questions": [
+    "Did release 2.4.0 ship on December 18, and if so, did it ship without the supplier price history chart?",
+    "What is holding up the supplier price history chart, and when is it expected to be done?",
+    "When does the session storage change go live, and will customers be told in advance that they will be signed out once?",
+    "Will low-stock email alerts be switched on for customers in 2.4.0, or stay hidden behind the feature flag for now?"
+  ],
+  "needs_attention": [
+    {
+      "title": "Release 2.4.0 is due with one ticket unfinished",
+      "description": "The release was due on December 18 and the supplier price history chart is still in progress. It has been in progress since November 25, which is 23 days. The tickets do not say whether the release will ship without it or be delayed.",
+      "tickets": [
+        "SHELF-208"
+      ]
+    },
+    {
+      "title": "All users will be signed out once",
+      "description": "Moving session storage to a new system signs every user out once when it deploys. Support and customer-facing teams should expect questions about this. The tickets do not give a deploy date.",
+      "tickets": [
+        "SHELF-207"
+      ]
+    }
+  ],
+  "finished": [
+    {
+      "title": "Bulk edit from the inventory list",
+      "description": "Stock managers can now select up to 500 items and change their location, supplier or reorder level in one go. A summary appears before saving, and the change can be undone for 10 minutes afterwards.",
+      "tickets": [
+        "SHELF-201"
+      ]
+    },
+    {
+      "title": "Low-stock email alerts",
+      "description": "Users can get a daily email when an item falls below its reorder level. Alerts are off by default and are turned on in Settings, under Notifications. The feature sits behind a feature flag, which is a switch that lets the team turn it on or off without a new release. Every email has a one-click unsubscribe link, and each send is logged so support can check what was sent.",
+      "tickets": [
+        "SHELF-202",
+        "SHELF-203"
+      ]
+    },
+    {
+      "title": "Faster search on large catalogues",
+      "description": "Search on catalogues with more than 50,000 items used to take about 6 seconds. After a database change it took under 1 second on an 80,000-item test catalogue.",
+      "tickets": [
+        "SHELF-204"
+      ]
+    },
+    {
+      "title": "Session storage moved to a faster system",
+      "description": "The platform team moved user sessions, the records that keep people signed in, out of the main database and into a separate system built for this job. This is internal work. Its one visible effect is that all users get signed out once when it deploys.",
+      "tickets": [
+        "SHELF-207"
+      ]
+    }
+  ],
+  "in_progress": [
+    {
+      "title": "Supplier price history chart",
+      "description": "A chart on the item page that shows how each supplier's prices changed over time. It is planned for release 2.4.0 and has been in progress since November 25.",
+      "tickets": [
+        "SHELF-208"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "summary": "Fernway Mobile 5.1.0 is planned for January 15, 2027. It adds offline mode, fingerprint or face sign-in, dark mode, notification choices and faster start-up. It also fixes four bugs, including a crash when attaching large photos. The main risks are three. The app now needs iOS 17 or later. Android builds move to a new signing certificate, and this can't be rolled back after February 28, 2027. Offline notes are stored on the phone and sent later.",
+  "open_questions": [
+    "How many active users are still on iOS 16? Will version 5.0 keep working with our servers for them, and for how long?",
+    "Is there a way to switch off offline mode or offline notes if syncing causes problems, for example a remote setting?",
+    "What testing was done on offline notes syncing and on fingerprint and face sign-in before this release?",
+    "Who will watch the analytics dashboard in the day after release, and what happens if events are missing?",
+    "The old Android certificate ends on February 28, 2027, and after that date there is no rollback. Is there a plan for an Android problem found after that date?"
+  ],
+  "changes": [
+    {
+      "title": "Android builds signed with the new certificate",
+      "description": "Android builds are now signed with a new certificate, which is the digital signature app stores use to confirm an app comes from us. The old certificate ends on February 28, 2027. Customers won't see this change.",
+      "tickets": [
+        "MOB-12"
+      ],
+      "risk": "high",
+      "risk_reason": "If the new file is missing from a build machine or the signature is wrong, Android updates could fail to build or install. The release steps say there is no way to roll back after February 28, 2027.",
+      "undo": ""
+    },
+    {
+      "title": "iOS 16 no longer supported",
+      "description": "This version needs iOS 17 or later. People on iOS 16 keep version 5.0 but won't get updates.",
+      "tickets": [
+        "MOB-11"
+      ],
+      "risk": "high",
+      "risk_reason": "Customers on iOS 16 will not get this release or later fixes. Support may get questions from them. The tickets don't say how many users this affects.",
+      "undo": ""
+    },
+    {
+      "title": "Offline mode",
+      "description": "Without a connection, the app now shows appointments and client details. Each time it connects, it saves today and the next two days. Notes written offline are kept on the phone and sent when it reconnects. If someone else edited the same note, both versions are kept. A grey bar at the top shows that the app is offline and when it last connected. Creating or moving appointments and taking payments still need a connection.",
+      "tickets": [
+        "MOB-1",
+        "MOB-26",
+        "MOB-37",
+        "MOB-24"
+      ],
+      "risk": "high",
+      "risk_reason": "Notes are stored on the phone until it reconnects. A syncing problem could delay notes or leave duplicate copies, and users who depend on their notes would notice. The tickets don't describe a way to turn this off.",
+      "undo": ""
+    },
+    {
+      "title": "Sign in with a fingerprint or face",
+      "description": "Users can turn on fingerprint or face sign-in in Profile > Security. The PIN still works. After five failed fingerprint or face tries, the app asks for the PIN.",
+      "tickets": [
+        "MOB-23",
+        "MOB-49"
+      ],
+      "risk": "medium",
+      "risk_reason": "This changes how users sign in, so a fault could lock people out or weaken account security. It is off until the user turns it on, and the PIN still works as a fallback.",
+      "undo": ""
+    },
+    {
+      "title": "Old analytics library removed",
+      "description": "Usage events now go through the shared tracker instead of the old analytics library. Customers won't see this change.",
+      "tickets": [
+        "MOB-16"
+      ],
+      "risk": "medium",
+      "risk_reason": "If events are lost or counted wrongly, product and management reports would show gaps. The tickets say to check the dashboard for a day after release.",
+      "undo": ""
+    },
+    {
+      "title": "Fix: app closes when attaching a large photo",
+      "description": "Photos over about 12 MB used too much memory and made the app close. Photos are now made smaller before upload.",
+      "tickets": [
+        "MOB-18"
+      ],
+      "risk": "medium",
+      "risk_reason": "Uploaded photos are now smaller than the originals. Users who need full-size images might notice lower quality.",
+      "undo": ""
+    },
+    {
+      "title": "Choose which notifications you get",
+      "description": "Users can turn notifications for new bookings, changes, cancellations and payments on or off separately. All are on by default.",
+      "tickets": [
+        "MOB-15"
+      ],
+      "risk": "low",
+      "risk_reason": "All notifications stay on by default, so nothing changes unless a user changes it.",
+      "undo": "Users can turn any notification type back on in the app."
+    },
+    {
+      "title": "Dark mode",
+      "description": "The app can follow the phone's dark or light setting, or be set in Profile > Display.",
+      "tickets": [
+        "MOB-29"
+      ],
+      "risk": "low",
+      "risk_reason": "A display problem would be easy to notice. Users can change the setting in Profile > Display.",
+      "undo": "Users can change the display setting in Profile > Display."
+    },
+    {
+      "title": "Faster app start",
+      "description": "Start time on a mid-range phone went from 4 seconds to 1.5 seconds.",
+      "tickets": [
+        "MOB-45"
+      ],
+      "risk": "low",
+      "risk_reason": "This is a performance improvement and the tickets mention no change to how the app works.",
+      "undo": ""
+    },
+    {
+      "title": "Fix: calendar opens on the wrong week on older Android phones",
+      "description": "On Android 11 and 12, the calendar opened on the wrong week when the week started on Sunday. This is now fixed.",
+      "tickets": [
+        "MOB-21"
+      ],
+      "risk": "low",
+      "risk_reason": "This is a small display fix for a limited set of phones.",
+      "undo": ""
+    },
+    {
+      "title": "Fix: scrolling stops in long client lists",
+      "description": "Client lists froze after about 500 clients. Scrolling now works in long lists.",
+      "tickets": [
+        "MOB-31"
+      ],
+      "risk": "low",
+      "risk_reason": "This is a small fix that only affects users with long client lists.",
+      "undo": ""
+    }
+  ],
+  "steps": [
+    "Before the release build, copy the new Android certificate file to both build machines. The mobile team owns this step.",
+    "Build the app and check its signature.",
+    "Upload the Android build to the internal test track first.",
+    "After release, check the analytics dashboard for a day."
+  ],
+  "testing": [
+    "Must do: check the signature of the Android build after building it with the new certificate.",
+    "Must do: upload the Android build to the internal test track before the full release.",
+    "Must do: check the analytics dashboard for a day after release to confirm events arrive through the shared tracker.",
+    "Done: start time was measured on a mid-range phone and went from 4 seconds to 1.5 seconds."
+  ]
+}

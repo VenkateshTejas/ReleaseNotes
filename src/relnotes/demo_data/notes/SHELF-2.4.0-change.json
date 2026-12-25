@@ -1,0 +1,82 @@
+{
+  "summary": "Shelfmark 2.4.0 was planned for December 18, 2026. It adds bulk editing in the inventory list and optional daily low-stock emails. It also speeds up search on large catalogues and fixes two bugs: CSV exports losing leading zeros in SKUs, and the Android scanner opening the wrong camera. The biggest risk is the move of sign-in sessions to a new storage system. This signs every user out once when it deploys, and nobody can stay signed in if the new system fails.",
+  "open_questions": [
+    "The planned date of December 18, 2026 has already passed. Is this record still for that date, or has the release moved?",
+    "Apart from the search speed test, what testing was done on bulk edit, the low-stock emails, the session move and the two bug fixes?",
+    "Will customers be told ahead of time that everyone will be signed out once, and at what time will the deploy run?",
+    "Is there a way to remove the new search index if it causes problems, and does building it on large live catalogues slow anything down while it runs?",
+    "Does the Android scanner fix reach users with this deploy, or does it need a separate app store release?"
+  ],
+  "changes": [
+    {
+      "title": "Move sign-in sessions from Postgres to Redis",
+      "description": "A session is the record that keeps a user signed in. Sessions move from the main database (Postgres) to a separate store (a Redis cluster called redis-sessions). Every user is signed out once when this deploys. The ticket is labelled internal-only, but users will notice the sign-out.",
+      "tickets": [
+        "SHELF-207"
+      ],
+      "risk": "high",
+      "risk_reason": "Every customer is signed out at deploy time. If the Redis cluster is unhealthy, users may not be able to sign in or stay signed in. Customers and support would notice straight away.",
+      "undo": "Set SESSION_STORE=postgres and redeploy. Everyone is signed out again."
+    },
+    {
+      "title": "Bulk edit items from the inventory list",
+      "description": "Stock managers can tick up to 500 items in the inventory list and change their location, supplier or reorder level in one go. A summary is shown before saving. Users can undo a bulk edit for 10 minutes after saving. Bulk edit in the mobile app is planned for a later release.",
+      "tickets": [
+        "SHELF-201"
+      ],
+      "risk": "medium",
+      "risk_reason": "A mistaken or faulty bulk edit could change up to 500 items at once. The confirmation summary and the 10-minute undo limit the damage, but stock managers would notice wrong data.",
+      "undo": ""
+    },
+    {
+      "title": "Low-stock email alerts",
+      "description": "Users can turn on a daily email at 08:00 in the account's time zone. It lists every item below its reorder level. Items without a reorder level are ignored. It is off by default and each user turns it on in Settings > Notifications. Every email has a one-click unsubscribe link, and each send is logged so support can check what was sent. The feature sits behind a feature flag (a switch that turns it on or off without a new deploy) called low_stock_email.",
+      "tickets": [
+        "SHELF-202",
+        "SHELF-203"
+      ],
+      "risk": "medium",
+      "risk_reason": "Wrong or repeated emails would reach customers who turned alerts on, and sent emails cannot be recalled. The flag gives a quick way to stop them.",
+      "undo": "Turn the low_stock_email flag off to stop all alert emails."
+    },
+    {
+      "title": "Faster item search on large catalogues",
+      "description": "Search on catalogues above 50,000 items took about 6 seconds. A new database index on item names and SKUs brought this under 1 second on an 80,000-item test catalogue.",
+      "tickets": [
+        "SHELF-204"
+      ],
+      "risk": "low",
+      "risk_reason": "This changes the database. The tickets give no way to remove the change if search behaves unexpectedly. Customers with large catalogues would notice any problem.",
+      "undo": ""
+    },
+    {
+      "title": "CSV export keeps leading zeros in SKUs",
+      "description": "SKUs such as 00417 were exported as 417, so re-importing the file created duplicate items. SKUs are now written as text in the export. Files exported before this release still have the problem.",
+      "tickets": [
+        "SHELF-205"
+      ],
+      "risk": "low",
+      "risk_reason": "Customers who re-import older export files will still get duplicates, so support should expect questions about that. Tools that read the export may see the SKU format change.",
+      "undo": ""
+    },
+    {
+      "title": "Barcode scanner uses the rear camera on Android",
+      "description": "On some Android phones that list the front camera first, the scanner opened the front camera. It now prefers the rear camera.",
+      "tickets": [
+        "SHELF-206"
+      ],
+      "risk": "low",
+      "risk_reason": "This is a small change limited to camera choice in the mobile scanner. Mobile users would notice if it went wrong.",
+      "undo": ""
+    }
+  ],
+  "steps": [
+    "Check that the redis-sessions cluster is healthy.",
+    "Deploy with SESSION_STORE=redis. Everyone is signed out once.",
+    "After the deploy, turn on the low_stock_email flag for all accounts."
+  ],
+  "testing": [
+    "Done: item search was measured at under 1 second on the 80,000-item test catalogue.",
+    "Required before deploy: check that the redis-sessions cluster is healthy."
+  ]
+}

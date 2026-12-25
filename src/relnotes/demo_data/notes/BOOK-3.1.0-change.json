@@ -1,0 +1,74 @@
+{
+  "summary": "Fernway Booking 3.1.0 is planned for November 12, 2026. It adds three features: repeat appointments, colour-coded services in the calendar, and printing a single appointment. It also makes the booking page lighter by compressing images, and fixes two bugs: clients could book on days marked closed, and Spanish emails showed the wrong month. The tickets give no testing, rollout steps or way to undo any change.",
+  "open_questions": [
+    "The planned date of November 12, 2026 has already passed. Has this release gone out already, or has it moved to a new date?",
+    "What testing was done on this release, especially on repeat appointments and the holiday hours fix?",
+    "What happens to bookings clients already made on days marked closed? Will they be flagged, cancelled or left as they are?",
+    "When staff book a repeat series, do clients get one email for the whole series or one for each appointment? And can staff change or cancel the whole series in one step?",
+    "If a change causes problems after release, how is it turned off or undone, and which team decides?"
+  ],
+  "changes": [
+    {
+      "title": "Holiday hours respected on the booking page",
+      "description": "Fixes a bug where clients could book on days the business had marked as closed. After the fix, the booking page should not offer closed days.",
+      "tickets": [
+        "BOOK-38"
+      ],
+      "risk": "medium",
+      "risk_reason": "If the fix is wrong, the booking page could block days that are open or still allow closed days. Clients and businesses would notice quickly through missing or unwanted bookings.",
+      "undo": ""
+    },
+    {
+      "title": "Repeat appointments",
+      "description": "Staff can book a weekly or monthly series of appointments in one step, instead of booking each one separately.",
+      "tickets": [
+        "BOOK-11"
+      ],
+      "risk": "medium",
+      "risk_reason": "A fault could create too many, too few or wrongly dated appointments in one action. Staff and clients would notice in the calendar, but fixing a wrong series could take manual cleanup.",
+      "undo": ""
+    },
+    {
+      "title": "Compressed images on the booking page",
+      "description": "Images on the booking page are compressed, which cuts the page size in half. This should make the page load faster.",
+      "tickets": [
+        "BOOK-35"
+      ],
+      "risk": "low",
+      "risk_reason": "Images could look blurrier than before. Clients or businesses would notice on the booking page, but booking itself is not affected.",
+      "undo": ""
+    },
+    {
+      "title": "Colour-coded services in the calendar",
+      "description": "Each service can have its own colour in the calendar, so staff can tell services apart at a glance.",
+      "tickets": [
+        "BOOK-14"
+      ],
+      "risk": "low",
+      "risk_reason": "At worst, colours could show wrongly or be hard to read. Staff would notice, but bookings would not be affected.",
+      "undo": ""
+    },
+    {
+      "title": "Correct month names in Spanish emails",
+      "description": "Fixes Spanish emails that showed the wrong month name, for example March shown as May.",
+      "tickets": [
+        "BOOK-41"
+      ],
+      "risk": "low",
+      "risk_reason": "If the fix is wrong, Spanish-speaking clients could still see a wrong month and might go to the wrong appointment. The change itself is small.",
+      "undo": ""
+    },
+    {
+      "title": "Print a single appointment",
+      "description": "Adds a Print button to the appointment panel so staff can print one appointment.",
+      "tickets": [
+        "BOOK-47"
+      ],
+      "risk": "low",
+      "risk_reason": "At worst, the printout could look wrong or the button might not work. Staff would notice, and nothing else is affected.",
+      "undo": ""
+    }
+  ],
+  "steps": [],
+  "testing": []
+}

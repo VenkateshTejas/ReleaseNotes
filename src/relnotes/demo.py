@@ -10,6 +10,7 @@ import csv
 import json
 import re
 from dataclasses import replace
+from datetime import date
 from importlib.resources import files
 from typing import TypeVar
 
@@ -17,11 +18,15 @@ import httpx2 as httpx
 
 from relnotes.config import Config
 from relnotes.models import ExternalNotes, InternalNotes, NoteItem, Release
+from relnotes.reports import Report, Written
 from relnotes.writer import WriterError
 
 VERSION = "2.4.0"
 EXTRA_TICKET = "SHELF-198"  # shipped in this release, but not in its fix version
 EXTRA_PAGE = "https://fernway.example/wiki/spaces/SUP/pages/90104/Support+FAQ"
+WEEK_ENDING = date(2026, 12, 18)  # "today" for the sample company
+WEEK_VERSION = "3.2.0"  # the product the command line shows a week of is the one with this version
+INCIDENT = "PAY-51"
 CONFIG = Config(
     site="https://fernway.example",
     email="demo@fernway.example",
@@ -70,6 +75,17 @@ class SavedWriter:
     def internal(self, release: Release) -> InternalNotes:
         return _saved("internal", InternalNotes, release)
 
+    def report(self, report: Report) -> Written:
+        """The saved text covers one week, one incident and each release, without extra tickets."""
+        try:
+            written = report.schema.model_validate(_load(f"notes/{report.file_name}.json"))
+        except FileNotFoundError as e:
+            raise WriterError(
+                f"The sample has saved text for the week ending {WEEK_ENDING:%B %d, %Y}, the incident {INCIDENT} "
+                "and each release, but not for this. With your own site, Claude writes it."
+            ) from e
+        return written
+
 
 def _saved(audience: str, schema: type[Notes], release: Release) -> Notes:
     """The notes for this set of tickets, without items about any that weren't collected."""
@@ -94,7 +110,9 @@ class FakeSite:
 
     def __init__(self) -> None:
         data = _load("site.json")
+        incident = _load("incident.json")
         self.issues: list[dict] = data["issues"]
+        self.comments: dict[str, list[dict]] = {incident["key"]: [_comment(c) for c in incident["comments"]]}
         self.remote_links: dict[str, list[dict]] = data["remote_links"]
         self.pages: dict[str, dict] = {p["id"]: p for p in data["pages"]}
         self.created: list[dict] = []
@@ -105,9 +123,19 @@ class FakeSite:
         }
         self.versions["SHELF"] = [_version({"name": VERSION, "date": "2026-12-18", "released": False}, "4001")]
         for key in fernway()["projects"]:
-            self.issues += _issues(key)
+            self.issues += _issues(tickets(key))
+        self.issues += _issues(incident["tickets"])
+        by_key = {i["key"]: i["fields"] for i in self.issues}
+        for key, fields in by_key.items():
+            project = key.rpartition("-")[0]
+            fields |= {"project": {"key": project, "name": self.projects[project]}, "issuelinks": []}
+        for key in incident["related"]:
+            relates = {"name": "Relates", "inward": "relates to", "outward": "relates to"}
+            by_key[incident["key"]]["issuelinks"].append({"type": relates, "outwardIssue": {"key": key}})
+            by_key[key]["issuelinks"].append({"type": relates, "inwardIssue": {"key": incident["key"]}})
         by_summary = {i["fields"]["summary"]: i["key"] for i in self.issues}
-        for page in fernway()["pages"]:
+        about_incident = incident["page"] | {"ticket": by_key[incident["key"]]["summary"]}
+        for page in [*fernway()["pages"], about_incident]:
             url = f"/spaces/PROD/pages/{page['id']}"
             self.pages[page["id"]] = {
                 "id": page["id"], "title": page["title"], "body": {"storage": {"value": page["body"]}},
@@ -139,6 +167,9 @@ class FakeSite:
             return self._search(json.loads(request.content))
         if match := re.fullmatch(r"/rest/api/3/issue/([^/]+)/remotelink", path):
             return httpx.Response(200, json=self.remote_links.get(match[1], []))
+        if match := re.fullmatch(r"/rest/api/3/issue/([^/]+)/comment", path):
+            found = self.comments.get(match[1], [])
+            return httpx.Response(200, json={"comments": found, "startAt": 0, "total": len(found)})
         if match := re.fullmatch(r"/wiki/api/v2/pages/(\d+)", path):
             page = self.pages.get(match[1])
             return httpx.Response(200, json=page) if page else _error(404, "Not Found")
@@ -162,7 +193,10 @@ class FakeSite:
 
     def _search(self, body: dict) -> httpx.Response:
         jql = body["jql"]
-        if match := re.search(r'fixVersion = "([^"]*)"', jql):
+        if "statusCategory" in jql:
+            clauses = jql.removesuffix(" ORDER BY key").split(" AND ")
+            found = [i for i in self.issues if all(_matches(i, c) for c in clauses)]
+        elif match := re.search(r'fixVersion = "([^"]*)"', jql):
             versions = {v["name"] for i in self.issues for v in i["fields"]["fixVersions"]}
             if match[1] not in versions:
                 message = f"The value '{match[1]}' does not exist for the field 'fixVersion'."
@@ -185,19 +219,44 @@ class FakeSite:
         return httpx.Response(200, json={"issues": found, "isLast": True})
 
 
+def _matches(issue: dict, clause: str) -> bool:
+    """One condition of a search by status and date."""
+    field, operator, value = re.fullmatch(r'(\w+) (=|>=|<) "([^"]*)"', clause).groups()
+    f = issue["fields"]
+    names = {"To Do": "new", "In Progress": "indeterminate", "Done": "done"}
+    if field == "project":
+        return f["project"]["key"] == value
+    if field == "statusCategory":
+        return f["status"]["statusCategory"]["key"] == names[value]
+    day = f[{"created": "created", "statusCategoryChangedDate": "statuscategorychangedate"}[field]][:10]
+    return day >= value if operator == ">=" else day < value
+
+
+def _comment(comment: dict) -> dict:
+    return {"created": comment["time"], "body": _adf(comment["text"]), "author": {"displayName": "Demo"}}
+
+
+def _adf(text: str) -> dict:
+    """Plain text in the format Jira keeps descriptions and comments in."""
+    return {"type": "doc", "version": 1, "content": [{"type": "paragraph", "content": [{"type": "text", "text": text}]}]}
+
+
+def _moment(value: str, time: str) -> str:
+    """A Jira timestamp, from one or from only a day."""
+    return value if "T" in value else f"{value}T{time}:00.000-0500"
+
+
 def _version(version: dict, id: str) -> dict:
     dated = {"releaseDate": version["date"]} if version["date"] else {}
     return {"id": id, "name": version["name"], "released": version["released"], "archived": False} | dated
 
 
-def _issues(project: str) -> list[dict]:
-    """A product's tickets in the shape Jira's API returns them."""
+def _issues(rows: list[dict[str, str]]) -> list[dict]:
+    """Tickets in the shape Jira's API returns them."""
     categories = {"Done": "done", "In Progress": "indeterminate", "To Do": "new"}
-    rows = tickets(project)
     keys = {row["Issue ID"]: row["Issue Key"] for row in rows}
     found = []
     for row in rows:
-        text = {"type": "text", "text": row["Description"]}
         fields = {
             "summary": row["Summary"],
             "issuetype": {"name": row["Issue Type"], "subtask": row["Issue Type"] == "Sub-task"},
@@ -206,7 +265,10 @@ def _issues(project: str) -> list[dict]:
             "labels": [row["Labels"]] if row["Labels"] else [],
             "components": [],
             "fixVersions": [{"name": row["Fix Version"]}] if row["Fix Version"] else [],
-            "description": {"type": "doc", "version": 1, "content": [{"type": "paragraph", "content": [text]}]},
+            "description": _adf(row["Description"]),
+            "created": _moment(row["Created"], "09:00"),
+            "statuscategorychangedate": _moment(row["Status Changed"], "15:00"),
+            "resolution": {"name": "Done"} if row["Status"] == "Done" else None,
         }
         if row["Parent"]:
             fields["parent"] = {"key": keys[row["Parent"]]}

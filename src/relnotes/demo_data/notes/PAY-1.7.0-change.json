@@ -1,0 +1,74 @@
+{
+  "summary": "Fernway Payments 1.7.0 is planned for November 12, 2026. It adds two new ways to take money: payment links sent by email, and tips at checkout. It also fixes duplicate receipts and a discount that was applied twice on edited invoices, adds a reference number to invoices, and renames Transactions to Payments. The tickets give no testing, rollout steps or way to undo any change, so approvers should ask for these before saying yes.",
+  "open_questions": [
+    "What testing was done on this release, especially on payment links, tips and the discount fix, and who signed it off?",
+    "Is there a way to switch off payment links or tips, or to roll back the release, if something goes wrong with money being taken?",
+    "How are payment links protected? For example, do they expire, can they be paid more than once, and what stops someone else from using a forwarded link?",
+    "Does the discount fix change amounts on invoices that were already edited, or does it only apply to new edits?",
+    "The planned date of November 12, 2026 has already passed. Has this release gone live already, or is there a new date?"
+  ],
+  "changes": [
+    {
+      "title": "Payment links by email",
+      "description": "Staff can send a client a link by email so the client can pay from home. This is a new way for customers to pay.",
+      "tickets": [
+        "PAY-12"
+      ],
+      "risk": "high",
+      "risk_reason": "This is a new path for taking money. If it fails, clients can't pay remotely. If it is wrong, payments could be taken wrongly or links could be misused. Clients and support would notice first. The tickets say nothing about testing, security or a way to switch it off.",
+      "undo": ""
+    },
+    {
+      "title": "Tips at checkout",
+      "description": "At checkout, customers can add a tip. They can pick one of three suggested amounts or enter their own.",
+      "tickets": [
+        "PAY-24"
+      ],
+      "risk": "medium",
+      "risk_reason": "This changes the amount charged at checkout. A wrong suggested amount or a mistake with a custom amount would charge customers the wrong total. Customers and support would notice.",
+      "undo": ""
+    },
+    {
+      "title": "Fix for discount applied twice on edited invoices",
+      "description": "Before this fix, editing an invoice added the discount again. The fix stops the discount from being applied a second time.",
+      "tickets": [
+        "PAY-18"
+      ],
+      "risk": "medium",
+      "risk_reason": "This changes how invoice totals are worked out. A mistake could leave invoices with the wrong amount, and finance or customers would notice. It is unclear whether invoices that were already edited are affected.",
+      "undo": ""
+    },
+    {
+      "title": "Fix for duplicate receipts on page refresh",
+      "description": "Refreshing the page used to send a second receipt. Now one receipt is sent for each payment.",
+      "tickets": [
+        "PAY-9"
+      ],
+      "risk": "low",
+      "risk_reason": "If the fix is wrong, customers might get no receipt or still get two. Customers and support would notice. The tickets don't say whether the bug also caused double charges.",
+      "undo": ""
+    },
+    {
+      "title": "Reference number on invoices",
+      "description": "Invoices now show a reference number at the top right.",
+      "tickets": [
+        "PAY-35"
+      ],
+      "risk": "low",
+      "risk_reason": "This is a display change. At worst the number is missing or placed badly on the invoice.",
+      "undo": ""
+    },
+    {
+      "title": "Transactions renamed to Payments",
+      "description": "The section called Transactions is now called Payments, which matches the word customers use.",
+      "tickets": [
+        "PAY-44"
+      ],
+      "risk": "low",
+      "risk_reason": "Customers and support staff may be confused if help articles, training or scripts still say Transactions.",
+      "undo": ""
+    }
+  ],
+  "steps": [],
+  "testing": []
+}

@@ -6,6 +6,7 @@ import re
 from html import escape
 
 from relnotes.demo import CONFIG, FakeSite
+from relnotes.reports.base import day_of, long_date, long_time
 
 FIRST_DRAFT = 95001  # FakeSite numbers created pages from here
 
@@ -29,7 +30,7 @@ def jira(site: FakeSite, project: str, release: str = "") -> str:
         count = sum(v["name"] in _versions(i) for i in everything)
         state = "released" if v["released"] else "not released"
         filters.append((f"/sample/jira/{project}?release={v['name']}", f"{v['name']}, {state} ({count})", v["name"] == release))
-    rows = "".join(_ticket(i) for i in shown)
+    rows = "".join(_ticket(i, site.comments.get(i["key"], [])) for i in shown)
     return _document(f"{site.projects[project]} tickets", "Sample Jira", f"""
 {_nav("Products", tabs)}
 <h1>{escape(site.projects[project])}</h1>
@@ -44,7 +45,7 @@ def confluence(site: FakeSite) -> str:
     """Every page: the drafts this app created, then the ones tickets link to."""
     drafts = [(f"/sample/confluence/{FIRST_DRAFT + n}", p["title"]) for n, p in enumerate(site.created)]
     pages = [(f"/sample/confluence/{id}", p["title"]) for id, p in site.pages.items()]
-    none = "<p>None yet. Write release notes in the app, then create a draft.</p>"
+    none = "<p>None yet. Write something in the app, then create a draft.</p>"
     return _document("All pages", "Sample Confluence", f"""
 <h1>All pages</h1>
 <h2>Drafts created by the app</h2>
@@ -73,19 +74,32 @@ def missing(reason: str) -> str:
     return _document("Not found", "Sample company", f"<h1>Not found</h1>\n<p>{escape(reason)}</p>")
 
 
-def _ticket(issue: dict) -> str:
+def _ticket(issue: dict, comments: list[dict]) -> str:
     f = issue["fields"]
-    about = "".join(t.get("text", "") for p in f["description"]["content"] for t in p.get("content", []))
+    about = _text(f["description"])
     parent = (f.get("parent") or {}).get("key")
     under = f'<span class="muted">Part of <a href="#{parent}">{parent}</a></span>' if parent else ""
+    linked = [other["key"] for x in f["issuelinks"] if (other := x.get("outwardIssue") or x.get("inwardIssue"))]
+    if linked:
+        links = ", ".join(f'<a href="#{key}">{key}</a>' for key in linked)
+        under += f'<span class="muted">Relates to {links}</span>'
+    if comments:
+        rows = "".join(f"<li><strong>{long_time(c['created'])}</strong> {escape(_text(c['body']))}</li>" for c in comments)
+        under += f"<details><summary>{len(comments)} comments</summary><ol>{rows}</ol></details>"
+    since = {"new": "Created", "indeterminate": "Started", "done": "Finished"}
     category = f["status"]["statusCategory"]["key"]
     return (
         f'<tr id="{issue["key"]}"><td class="key">{issue["key"]}</td>'
         f'<td><strong>{escape(f["summary"])}</strong><span>{escape(about)}</span>{under}</td>'
         f'<td>{escape(f["issuetype"]["name"])}</td>'
-        f'<td><span class="state {category}">{escape(f["status"]["name"])}</span></td>'
+        f'<td><span class="state {category}">{escape(f["status"]["name"])}</span>'
+        f'<span class="muted">{since[category]} {long_date(day_of(f["statuscategorychangedate"]))}</span></td>'
         f'<td>{escape(", ".join(_versions(issue)))}</td><td>{escape(", ".join(f["labels"]))}</td></tr>'
     )
+
+
+def _text(body: dict) -> str:
+    return "".join(t.get("text", "") for p in body["content"] for t in p.get("content", []))
 
 
 def _versions(issue: dict) -> list[str]:

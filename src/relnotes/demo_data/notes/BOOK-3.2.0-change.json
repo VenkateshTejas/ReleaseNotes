@@ -1,0 +1,137 @@
+{
+  "summary": "Fernway Booking 3.2.0 is planned for January 15, 2027. The main changes are: clients can move their own appointments from the confirmation email, calendar sync now works both ways with Google Calendar and Outlook, and clients can join a waiting list for full days. It also fixes double bookings and reminder emails sent an hour early after a clock change. Two internal changes need care. Reminders move to a new job queue behind a switch that can be turned off. The email provider keys are replaced, and the old keys stop working on January 31.",
+  "open_questions": [
+    "Have emails been sent successfully with the new email provider keys, and what happens to confirmations, reminders and rescheduling links if the new keys fail after the old ones stop working on January 31?",
+    "If two-way calendar sync blocks the wrong times, can it be turned off for one staff member or for everyone, and are the times it blocked freed again?",
+    "How was the double booking fix tested, and could it turn away a client when the slot is really free?",
+    "If online rescheduling or the waiting list causes problems, can either one be turned off without removing the whole release?",
+    "Which team owns the release as a whole and makes the go or no-go call on January 15? The tickets only name an owner for the reminder queue rollout."
+  ],
+  "changes": [
+    {
+      "title": "Replace the email provider keys",
+      "description": "The system now uses new keys to send email through the email provider. The new keys are in the secrets store. The old keys stop working on January 31.",
+      "tickets": [
+        "BOOK-48"
+      ],
+      "risk": "high",
+      "risk_reason": "If the new keys don't work, no email goes out. That includes confirmations, reminders, rescheduling links and waiting list offers. After January 31 the old keys can't be used as a fallback. Clients and staff would notice missing emails.",
+      "undo": ""
+    },
+    {
+      "title": "Two-way calendar sync",
+      "description": "Appointments already copy to Google Calendar and Outlook. Now an event added in the outside calendar also blocks that time in Booking, and deleting it there frees the slot again at the next sync. Changes arrive within five minutes. Staff connect their calendar in Profile > Calendars, which also shows the last sync time and any error.",
+      "tickets": [
+        "BOOK-12",
+        "BOOK-49",
+        "BOOK-50"
+      ],
+      "risk": "high",
+      "risk_reason": "If sync goes wrong, it could block times that are really free, or leave free times that should be blocked. Clients could then be unable to book, or could book over a staff member's other commitments. Staff and clients would notice. The tickets describe no way to undo it.",
+      "undo": ""
+    },
+    {
+      "title": "Fix double booking when two clients pick the same slot",
+      "description": "Before, if two clients confirmed the same slot within about a second, both bookings were accepted. Now the second client is asked to choose another time.",
+      "tickets": [
+        "BOOK-32"
+      ],
+      "risk": "medium",
+      "risk_reason": "This changes how every booking is accepted. If the check is wrong, clients could be turned away from free slots. Clients and front desk staff would notice.",
+      "undo": ""
+    },
+    {
+      "title": "Move reminder jobs to the new queue",
+      "description": "Reminder emails now run on the shared job queue, the system that runs background tasks. This is internal only. It is controlled by a feature flag called reminders_new_queue. A feature flag is a switch that turns the change on or off without a new deploy. The platform team owns the rollout.",
+      "tickets": [
+        "BOOK-44"
+      ],
+      "risk": "medium",
+      "risk_reason": "If the new queue fails, reminders could be late or missing, and clients would notice. The flag gives a quick way back.",
+      "undo": "Turn the reminders_new_queue flag off. No data changes are needed. Reminders that are already in the new queue will still be sent."
+    },
+    {
+      "title": "Clients can move their own appointment online",
+      "description": "The confirmation email has a Change appointment link. No account is needed. It shows free times for the same service and staff member, and the client gets a new confirmation after choosing one. Businesses set how late a change is allowed in Settings > Booking rules. The default is 24 hours before the appointment. After that, the link shows the business phone number instead. A client can move the same appointment up to three times. The staff member gets an email with the old and new times, and can turn this email off in their profile. Group bookings can't be moved online yet.",
+      "tickets": [
+        "BOOK-1",
+        "BOOK-4",
+        "BOOK-19",
+        "BOOK-28"
+      ],
+      "risk": "medium",
+      "risk_reason": "Clients could move appointments in ways a business doesn't expect, or say the link doesn't work. Support would hear about it first. Support guidance is to check the time limit in Settings > Booking rules. The tickets describe no way to undo it.",
+      "undo": ""
+    },
+    {
+      "title": "Export appointments to a spreadsheet",
+      "description": "Reports > Appointments has a new Export button. It saves the filtered list as a CSV file, a spreadsheet format, with up to 10,000 rows. Only managers can see the button.",
+      "tickets": [
+        "BOOK-8"
+      ],
+      "risk": "medium",
+      "risk_reason": "The export holds client appointment data. If the manager-only check fails, other staff could download data they shouldn't have.",
+      "undo": ""
+    },
+    {
+      "title": "Waiting list for fully booked days",
+      "description": "Clients can join a waiting list when a day is full. If a slot opens, the first person on the list gets an email and has two hours to take it.",
+      "tickets": [
+        "BOOK-16"
+      ],
+      "risk": "medium",
+      "risk_reason": "If offers go to the wrong person or the wrong slot, or don't arrive, clients would notice and the business could lose bookings. It depends on email working.",
+      "undo": ""
+    },
+    {
+      "title": "Fix reminder emails sent an hour early after the clocks change",
+      "description": "Reminders for appointments after a clock change used the old time offset. Clients in the US and Europe were affected for up to a week each time. Reminders now use the correct time.",
+      "tickets": [
+        "BOOK-9"
+      ],
+      "risk": "low",
+      "risk_reason": "A mistake would show up as reminders at the wrong time, mostly around clock changes. Clients would notice.",
+      "undo": ""
+    },
+    {
+      "title": "Accept phone numbers with a country code",
+      "description": "The booking form refused numbers that start with +. It now accepts them and stores the country code.",
+      "tickets": [
+        "BOOK-26"
+      ],
+      "risk": "low",
+      "risk_reason": "Stored phone numbers now include a country code. Anything that reads phone numbers could show them differently.",
+      "undo": ""
+    },
+    {
+      "title": "Speed up the week view for large teams",
+      "description": "With 40 or more staff, the week view took about 6 seconds to open. It now takes under 1 second.",
+      "tickets": [
+        "BOOK-39"
+      ],
+      "risk": "low",
+      "risk_reason": "If the faster view leaves out or misplaces appointments, staff would notice in the calendar.",
+      "undo": ""
+    },
+    {
+      "title": "Show the price on the printed day sheet",
+      "description": "The price column was blank for services with more than one price. It now shows.",
+      "tickets": [
+        "BOOK-13"
+      ],
+      "risk": "low",
+      "risk_reason": "This only affects the printed day sheet. A wrong price there would be noticed by staff.",
+      "undo": ""
+    }
+  ],
+  "steps": [
+    "Deploy the release with the reminders_new_queue flag off.",
+    "Turn the flag on for the company's own account and wait for one reminder to arrive.",
+    "Turn the flag on for everyone.",
+    "Watch the failed jobs chart for one hour."
+  ],
+  "testing": [
+    "During the rollout, after turning reminders_new_queue on for the company's own account, check that one reminder arrives (planned, not yet done).",
+    "After turning the flag on for everyone, watch the failed jobs chart for one hour (planned, not yet done)."
+  ]
+}

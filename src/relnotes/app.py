@@ -1,4 +1,4 @@
-"""A local web app: connect a site, pick a release, review the notes, create the drafts.
+"""A local web app: connect a site, choose what to write, review it, create the drafts.
 
 It serves one person on their own computer. Sign-in details are kept in memory and never written to
 disk or sent back to the page.
@@ -13,6 +13,7 @@ import threading
 import webbrowser
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -25,7 +26,8 @@ from relnotes.atlassian import Atlassian, AtlassianError, ticket_key
 from relnotes.collect import collect
 from relnotes.config import ConfigError, normalise_site
 from relnotes.models import Release, Ticket
-from relnotes.pipeline import Draft, NotesWriter, write_draft
+from relnotes.pipeline import Draft, NotesWriter, write_draft, write_report
+from relnotes.reports import Change, Incident, Report, Week
 from relnotes.watch import Memory, Watcher
 from relnotes.writer import ApiWriter, ClaudeCodeWriter, WriterError
 
@@ -39,7 +41,7 @@ class Session:
     make_writer: Callable[[], NotesWriter]
     sample_site: demo.FakeSite | None = None
     internal_labels: frozenset[str] = frozenset()
-    release: Release | None = None
+    source: Release | Report | None = None  # what the next document is written from
     drafts: dict[str, Draft] = field(default_factory=dict)
     watcher: Watcher | None = None
     checking: threading.Lock = field(default_factory=threading.Lock)
@@ -153,6 +155,8 @@ def create_app(writer: str | None = None) -> Flask:
             "saved_notes": new.sample and not writer,
             "extras": {"SHELF": {"tickets": demo.EXTRA_TICKET, "pages": demo.EXTRA_PAGE}} if new.sample else {},
             "labels": os.environ.get("INTERNAL_LABELS", "internal-only"),
+            "today": str(demo.WEEK_ENDING if new.sample else date.today()),
+            "incident": demo.INCIDENT if new.sample else "",
         }
         sessions.clear()  # one connection at a time
         key = secrets.token_urlsafe(24)
@@ -166,33 +170,64 @@ def create_app(writer: str | None = None) -> Flask:
     @app.post("/api/collect")
     def collect_release():
         current, data = session(), body()
-        try:
-            tickets = [ticket_key(v) for v in str(data.get("tickets", "")).replace(",", " ").split()]
-        except ValueError as e:
-            raise ConfigError(str(e)) from e
+        tickets, pages = _extras(data)
         current.internal_labels = _labels(data)
         current.drafts.clear()
-        release = current.release = collect(
+        release = current.source = collect(
             current.client,
             project=str(data.get("project", "")),
             product=str(data.get("product", "")),
             version=str(data.get("version", "")),
             extra_tickets=tickets,
-            extra_pages=str(data.get("pages", "")).split(),
+            extra_pages=pages,
         )
         return jsonify(_describe_release(release, current.internal_labels, set(tickets)))
+
+    @app.post("/api/collect-report")
+    def collect_report():
+        """Read what one of the internal documents needs."""
+        current, data = session(), body()
+        tickets, pages = _extras(data)
+        project, product = str(data.get("project", "")), str(data.get("product", ""))
+        current.drafts.clear()
+        match data.get("kind"):
+            case "week":
+                try:
+                    end = date.fromisoformat(str(data.get("ending", "")))
+                except ValueError as e:
+                    raise ConfigError("Choose the last day of the week") from e
+                today = demo.WEEK_ENDING if current.sample else date.today()
+                report = Week.collect(current.client, project=project, product=product, end=end, today=today)
+            case "incident":
+                try:
+                    key = ticket_key(str(data.get("incident", "")))
+                except ValueError as e:
+                    raise ConfigError("Enter the incident's ticket key or link, for example ABC-12") from e
+                report = Incident.collect(current.client, key, extra_tickets=tickets, extra_pages=pages)
+            case "change":
+                report = Change.collect(
+                    current.client, project=project, product=product, version=str(data.get("version", "")),
+                    extra_tickets=tickets, extra_pages=pages,
+                )
+            case _:
+                abort(400, "Choose what to write")
+        current.source = report
+        return jsonify(_describe_report(report, set(tickets)))
 
     @app.post("/api/write")
     def write():
         current, audience = session(), body().get("audience")
-        if audience not in ("internal", "external") or not current.release:
-            abort(400, "Read a release first")
-        release = current.release
-        draft = write_draft(
-            current.make_writer(), release, audience,
-            internal_labels=current.internal_labels, site=current.client.site,
-        )
-        if current.release is release:  # ignore the answer if another release was read meanwhile
+        source = current.source
+        if audience == "report" and isinstance(source, Report):
+            draft = write_report(current.make_writer(), source)
+        elif audience in ("internal", "external") and isinstance(source, Release):
+            draft = write_draft(
+                current.make_writer(), source, audience,
+                internal_labels=current.internal_labels, site=current.client.site,
+            )
+        else:
+            abort(400, "Read the tickets first")
+        if current.source is source:  # ignore the answer if something else was read meanwhile
             current.drafts[audience] = draft
         return jsonify(_describe_notes(draft, current.sample))
 
@@ -262,6 +297,41 @@ def _labels(data: dict) -> frozenset[str]:
     return frozenset(x.strip().lower() for x in str(data.get("labels", "")).split(",") if x.strip())
 
 
+def _extras(data: dict) -> tuple[list[str], list[str]]:
+    """Tickets and pages added by hand."""
+    try:
+        tickets = [ticket_key(v) for v in str(data.get("tickets", "")).replace(",", " ").split()]
+    except ValueError as e:
+        raise ConfigError(str(e)) from e
+    return tickets, str(data.get("pages", "")).split()
+
+
+def _describe_report(report: Report, added: set[str]) -> dict:
+    reasons = {x.ticket.key: x.reason for x in report.left_out}
+    everything = [*report.tickets, *(x.ticket for x in report.left_out)]
+    return {
+        "tickets": [
+            {
+                "key": t.key, "summary": t.summary, "depth": depth,
+                "state": "left out" if t.key in reasons else "report",
+                "reason": reasons.get(t.key), "about": report.about(t) if t.key not in reasons else "",
+                "parent": t.parent if depth else None, "added": t.key in added,
+            }
+            for t, depth in _as_tree(everything)
+        ],
+        "must_cover": len(report.must_cover),
+        "nothing": report.nothing_to_write,
+        **_describe_background(report),
+    }
+
+
+def _describe_background(source: Release | Report) -> dict:
+    return {
+        "pages": [{"title": p.title, "from": p.linked_from, "added": p.added_by_hand} for p in source.pages],
+        "warnings": source.warnings,
+    }
+
+
 def _describe_release(
     release: Release, internal_labels: frozenset[str], added: set[str] | None = None
 ) -> dict:
@@ -282,8 +352,7 @@ def _describe_release(
     everything = [*release.tickets, *(x.ticket for x in release.left_out)]
     return {
         "tickets": [row(t, depth) for t, depth in _as_tree(everything)],
-        "pages": [{"title": p.title, "from": p.linked_from, "added": p.added_by_hand} for p in release.pages],
-        "warnings": release.warnings,
+        **_describe_background(release),
     }
 
 
@@ -292,7 +361,7 @@ def _describe_notes(draft: Draft, sample: bool) -> dict:
     return {
         "title": draft.title, "html": html, "leaks": draft.leaks,
         "missing": draft.coverage.missing, "unknown": draft.coverage.unknown,
-        "unsourced": draft.coverage.unsourced,
+        "unsourced": draft.coverage.unsourced, "problems": draft.problems,
     }
 
 
@@ -310,7 +379,7 @@ def _as_tree(tickets: list[Ticket]) -> list[tuple[Ticket, int]]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(prog="relnotes-app", description="Open the release notes app.")
+    parser = argparse.ArgumentParser(prog="relnotes-app", description="Open the app.")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--no-open", action="store_true", help="don't open a browser window")
     parser.add_argument(

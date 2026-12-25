@@ -1,0 +1,108 @@
+{
+  "summary": "On December 9, every card payment in Fernway Payments was declined for 47 minutes, from 09:05 to 09:52. This affected payments at the desk and through payment links. 1,340 payments failed at 212 businesses. The digital certificate that proves our requests to the card gateway are genuine had expired, and its renewal reminders went to a mailbox that no longer existed. The payments team made a new certificate and installed it on all payment servers. Nobody was charged twice.",
+  "open_questions": [
+    "The Android signing certificate expires on February 28, 2027. Who will renew it, and do the automatic renewal plans cover it or only the card gateway certificate?",
+    "The review found that the status page was updated 35 minutes after the first failure. No ticket covers this. Who will make status page updates faster?",
+    "Where do certificate reminder emails go now, and who will make sure they reach a mailbox that someone reads?",
+    "Do the 212 affected businesses or their customers need to retry the failed payments, and has anyone told them that?"
+  ],
+  "impact": [
+    "All card payments failed for 47 minutes on December 9, from 09:05 to 09:52, at the desk and through payment links.",
+    "1,340 card payments failed at 212 businesses.",
+    "37 businesses contacted support. Support replied to all of them.",
+    "Cash payments kept working.",
+    "Nobody was charged twice. The gateway refused the payments before any money moved."
+  ],
+  "timeline": [
+    {
+      "time": "December 9, 09:05",
+      "event": "The card gateway certificate expired, and every card payment started to fail."
+    },
+    {
+      "time": "December 9, 09:08",
+      "event": "Support got the first call from a customer."
+    },
+    {
+      "time": "December 9, 09:14",
+      "event": "Support reported that four salons said every card was declined but cash still worked."
+    },
+    {
+      "time": "December 9, 09:21",
+      "event": "The payments team confirmed that all card payments had failed since 09:05, with the gateway answering \"certificate not valid\"."
+    },
+    {
+      "time": "December 9, 09:33",
+      "event": "The team found the cause: the certificate had expired, and its reminder emails had gone to a shared mailbox that was closed in September."
+    },
+    {
+      "time": "December 9, 09:40",
+      "event": "Support updated the status page."
+    },
+    {
+      "time": "December 9, 09:47",
+      "event": "The team made a new certificate using the runbook steps and installed it on the first payment server, where a test payment went through."
+    },
+    {
+      "time": "December 9, 09:52",
+      "event": "The new certificate was on all payment servers, and card payments worked again."
+    },
+    {
+      "time": "December 9, 10:25",
+      "event": "With no failed payments since 09:52, the team closed the incident."
+    },
+    {
+      "time": "December 9, 11:40",
+      "event": "Support finished replying to all 37 businesses that had written in."
+    }
+  ],
+  "cause": "Our servers use a certificate to sign each request they send to the card gateway. A certificate is a digital credential that proves the request really comes from us. It has to be replaced once a year. It expired at 09:05 on December 9 and had not been replaced, so the gateway rejected every card payment as not valid.",
+  "contributing": [
+    "The expiry reminder emails went to a shared mailbox that was closed in September, so nobody saw them.",
+    "The expiry date was recorded only in those emails.",
+    "Renewal was a manual task that depended on someone remembering it.",
+    "Nothing alerted the team when payments failed. The team heard about the outage from customers.",
+    "The status page was updated 35 minutes after the first failure."
+  ],
+  "fix": [
+    {
+      "title": "New gateway certificate installed",
+      "description": "The payments team made a new certificate using the runbook steps. They tested it on one payment server and then installed it on all payment servers. Card payments worked again from 09:52.",
+      "tickets": [
+        "PAY-51"
+      ]
+    }
+  ],
+  "went_well": [
+    "Within 6 minutes, support saw that the calls all had the same cause.",
+    "The runbook had the steps for making a new certificate, and they worked the first time.",
+    "Support replied to all 37 businesses that wrote in on the same morning."
+  ],
+  "to_improve": [
+    "The team learned about the outage from customers because there is no alert when payments fail.",
+    "The certificate's expiry date was recorded only in emails to one mailbox.",
+    "The status page was updated 35 minutes after the first failure."
+  ],
+  "follow_up": [
+    {
+      "title": "Alert on failed payments",
+      "description": "Page the on-call person when more than 5 percent of payments fail. The review decided to finish this before the end of the year.",
+      "tickets": [
+        "PAY-39"
+      ]
+    },
+    {
+      "title": "Renew the gateway certificate automatically",
+      "description": "Replace the card gateway certificate automatically each year, so renewal no longer depends on someone remembering it.",
+      "tickets": [
+        "PAY-52"
+      ]
+    },
+    {
+      "title": "List every certificate and its expiry date",
+      "description": "Eleven certificates were found, and the list is on the platform team's page. The next one to expire is the Android signing certificate, on February 28, 2027.",
+      "tickets": [
+        "PAY-53"
+      ]
+    }
+  ]
+}

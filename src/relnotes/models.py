@@ -28,9 +28,20 @@ class Ticket:
     is_subtask: bool = False
     versions: tuple[str, ...] = ()
     inherited_labels: tuple[str, ...] = ()  # labels on the tickets above this one
+    project: str = ""  # the project's name
+    created: str = ""  # Jira's timestamps, in the time zone of the account
+    changed: str = ""  # when it last moved between to do, in progress and done
+    resolution: str = ""
+    related: tuple[tuple[str, str], ...] = ()  # how it relates to another ticket, and that ticket's key
 
     def has_label(self, labels: frozenset[str]) -> bool:
         return not labels.isdisjoint(x.lower() for x in (*self.labels, *self.inherited_labels))
+
+
+@dataclass(frozen=True)
+class Comment:
+    time: str
+    text: str  # without the author's name, so reports describe events and not people
 
 
 @dataclass(frozen=True)
@@ -38,7 +49,7 @@ class LeftOut:
     """A ticket that was found but isn't covered by the notes."""
 
     ticket: Ticket
-    kind: Literal["unfinished", "other release"]
+    kind: Literal["unfinished", "other release", "not done"]
     reason: str
 
 

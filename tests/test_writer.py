@@ -125,7 +125,7 @@ def test_claude_code_writes_notes_without_tools_or_api_key(gather, fake_claude_c
 
 @pytest.mark.parametrize(("answer", "message"), [
     (json.dumps({"is_error": True, "result": "Run `claude auth login`"}), "claude auth login"),
-    (json.dumps({"is_error": False, "result": "No."}), "no usable notes"),
+    (json.dumps({"is_error": False, "result": "No."}), "no usable text"),
     (json.dumps({"is_error": False, "structured_output": {"summary": "x"}}), "incomplete"),
     ("not json", "failed"),
 ])
@@ -147,3 +147,10 @@ def test_missing_api_sign_in_is_explained(gather, monkeypatch, tmp_path):
     monkeypatch.setenv("HOME", str(tmp_path))
     with pytest.raises(WriterError, match="ant auth login"):
         ApiWriter().external(gather())
+
+
+def test_stray_backslashes_are_removed(gather, fake_claude):
+    written = SavedWriter().external(gather())
+    written.summary = r'It answered \"not valid\" twice.'
+    writer, _ = fake_claude(sse(written.model_dump_json()))
+    assert writer.external(gather()).summary == 'It answered "not valid" twice.'

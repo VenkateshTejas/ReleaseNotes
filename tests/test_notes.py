@@ -21,16 +21,16 @@ def leaks(release, written):
 def test_sample_notes_cover_the_release_and_do_not_leak(gather):
     release = gather()
     writer = SavedWriter()
-    result = coverage(writer.internal(release), release)
+    result = coverage(writer.internal(release).sections(), release.tickets)
     assert (result.unknown, result.missing, result.unsourced) == ((), (), ())
     assert leaks(release, writer.external(release)) == []
 
 
 def test_coverage_finds_made_up_missing_and_unsourced_items(gather):
     release = gather()
-    assert coverage(notes(tickets=["SHELF-999"]), release).unknown == ("SHELF-999",)
-    assert "SHELF-202" in coverage(notes(), release).missing
-    assert coverage(notes(title="Odd", tickets=[]), release).unsourced == ("Odd",)
+    assert coverage(notes(tickets=["SHELF-999"]).sections(), release.tickets).unknown == ("SHELF-999",)
+    assert "SHELF-202" in coverage(notes().sections(), release.tickets).missing
+    assert coverage(notes(title="Odd", tickets=[]).sections(), release.tickets).unsourced == ("Odd",)
 
 
 def test_leaks_are_found(gather):

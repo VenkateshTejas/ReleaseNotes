@@ -73,10 +73,11 @@ def test_tickets_without_saved_notes_are_explained(post):
 def test_sample_jira_lists_tickets(http):
     assert http.get("/sample/jira").headers["Location"] == "/sample/jira/BOOK"
     page = http.get("/sample/jira/PAY").text
-    assert page.count("<tr id=") == 50 and "1.8.0, not released (15)" in page
+    assert page.count("<tr id=") == 53 and "1.8.0, not released (15)" in page
     assert http.get("/sample/jira/PAY?release=1.8.0").text.count("<tr id=") == 15
     assert "<script" not in http.get("/sample/jira/PAY?release=<script>").text
     assert http.get("/sample/jira/NOPE").status_code == 404
+    assert "8 comments" in page and "December 9, 2026, 09:52" in page
 
 
 def test_sample_confluence_lists_pages_and_drafts(http, post):

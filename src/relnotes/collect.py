@@ -2,11 +2,18 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 from dataclasses import replace
 
 from relnotes.atlassian import Atlassian, AtlassianError, page_id
 from relnotes.models import LeftOut, Page, Release, Ticket
+
+
+# Internal documents this tool wrote. Confluence links a published page back to the tickets it names.
+OWN_TITLE = re.compile(
+    r"(release notes|weekly status, .+|incident report .+|change approval record) \(internal\)", re.IGNORECASE
+)
 
 
 def draft_title(product: str, version: str, audience: str) -> str:
@@ -44,14 +51,13 @@ def collect(
         if not t.done:
             warnings.append(f"{t.key} is included because you named it, but its status is {t.status}")
 
-    pages = _collect_pages(client, tickets, extra_pages, warnings)
-    own_titles = {draft_title(product, version, a) for a in ("internal", "external")}
+    pages = collect_pages(client, tickets, extra_pages, warnings)
+    for_customers = draft_title(product, version, "external")
     return Release(
         product=product,
         version=version,
         tickets=tuple(tickets),
-        # Confluence links published notes back to their tickets. Don't feed them back in.
-        pages=tuple(p for p in pages if p.title not in own_titles),
+        pages=tuple(p for p in pages if p.title != for_customers),
         left_out=tuple(left_out),
         warnings=tuple(warnings),
     )
@@ -105,7 +111,7 @@ def _labels_above(
     known = {t.key: t for t in tickets}
     unreadable: set[str] = set()
     while missing := {t.parent for t in known.values() if t.parent} - known.keys() - unreadable:
-        found = _read_visible(client, sorted(missing))
+        found = read_visible(client, sorted(missing))
         known.update((t.key, t) for t in found)
         for key in sorted(missing - known.keys()):
             unreadable.add(key)
@@ -123,7 +129,7 @@ def _labels_above(
     return result
 
 
-def _read_visible(client: Atlassian, keys: Sequence[str]) -> list[Ticket]:
+def read_visible(client: Atlassian, keys: Sequence[str]) -> list[Ticket]:
     """Read tickets by key, leaving out any this account can't see."""
     try:
         return client.tickets_by_key(keys)
@@ -133,12 +139,13 @@ def _read_visible(client: Atlassian, keys: Sequence[str]) -> list[Ticket]:
     # Jira refuses the whole search if one key can't be seen, so find out which.
     if len(keys) == 1:
         return []
-    return [t for key in keys for t in _read_visible(client, [key])]
+    return [t for key in keys for t in read_visible(client, [key])]
 
 
-def _collect_pages(
+def collect_pages(
     client: Atlassian, tickets: Sequence[Ticket], extra_pages: Sequence[str], warnings: list[str]
 ) -> list[Page]:
+    """Pages the tickets link to and pages added by hand, without any this tool wrote."""
     linked_from: dict[str, list[str]] = {}
     for ticket in tickets:
         for url in dict.fromkeys([*client.remote_links(ticket.key), *ticket.links]):
@@ -164,6 +171,8 @@ def _collect_pages(
                 raise
             source = f"linked from {', '.join(keys)}" if keys else "added by hand"
             warnings.append(f"Skipped page {id} ({source}): it doesn't exist or you can't view it")
+            continue
+        if OWN_TITLE.search(page.title):
             continue
         pages.append(
             replace(page, linked_from=tuple(dict.fromkeys(keys)), added_by_hand=id in by_hand)

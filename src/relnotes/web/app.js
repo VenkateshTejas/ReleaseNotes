@@ -9,6 +9,30 @@ let watch = 0; // the same, for automatic drafts
 let sample = false;
 let savedNotes = false; // the sample, without Claude
 let extras = {}; // by project: what to suggest adding
+let today = "";
+
+const KINDS = {
+  release: {
+    action: "Write release notes",
+    hint: "One version for customers and one for your team.",
+    options: "Add tickets and pages, or keep some internal",
+  },
+  week: {
+    action: "Write weekly status",
+    hint: "For internal stakeholders only: what was finished in these seven days, what is in progress, and what needs attention.",
+  },
+  incident: {
+    action: "Write incident report",
+    hint: "For internal stakeholders only: impact, timeline, cause, fix and follow-up work, from the incident's ticket, comments, linked tickets and pages.",
+    options: "Add tickets and pages",
+  },
+  change: {
+    action: "Write change record",
+    hint: "For internal stakeholders only: what the release changes, the risk of each change and how to undo it, for someone to approve.",
+    options: "Add tickets and pages",
+  },
+};
+const kind = () => document.querySelector("[name=kind]:checked").value;
 
 async function call(path, data) {
   let response;
@@ -53,6 +77,9 @@ async function connect(data, button) {
     sample = site.sample;
     savedNotes = site.saved_notes;
     extras = site.extras;
+    today = site.today;
+    $("ending").value = today;
+    $("incident").value = site.incident;
     stopWatching();
     $("auto-list").replaceChildren();
     $("auto").disabled = !spaces.length;
@@ -68,6 +95,8 @@ async function connect(data, button) {
     $("release-error").textContent = "";
     $("connect").hidden = true;
     $("work").hidden = false;
+    document.querySelector("[name=kind][value=release]").checked = true;
+    showKind();
     await loadVersions();
     $("version").focus();
   } catch (error) {
@@ -88,22 +117,43 @@ function fill(select, options) {
   );
 }
 
+// Show the fields that this kind of document needs.
+function showKind() {
+  const chosen = kind();
+  document.querySelectorAll("[data-for]").forEach((el) => (el.hidden = !el.dataset.for.split(" ").includes(chosen)));
+  $("kind-hint").textContent = KINDS[chosen].hint;
+  $("options-title").textContent = KINDS[chosen].options ?? "";
+  $("write").textContent = KINDS[chosen].action;
+  $("release-error").textContent = "";
+  suggestExtras();
+  allowWriting();
+}
+
+function suggestExtras() {
+  if (!sample) return;
+  const found = kind() === "release" ? extras[$("project").value] : undefined;
+  $("tickets").value = found?.tickets ?? "";
+  $("pages").value = found?.pages ?? "";
+  $("options").open = Boolean(found);
+}
+
+function allowWriting() {
+  const needsRelease = ["release", "change"].includes(kind());
+  $("write").disabled = needsRelease && !$("version").value;
+}
+
 async function loadVersions() {
   const project = $("project").value;
-  if (sample) {
-    $("tickets").value = extras[project]?.tickets ?? "";
-    $("pages").value = extras[project]?.pages ?? "";
-    $("options").open = project in extras;
-  }
-  $("write").disabled = true;
+  suggestExtras();
   $("release-error").textContent = "";
   fill($("version"), []);
+  allowWriting();
   try {
     const { versions } = await call("versions", { project });
     if (project !== $("project").value) return;
     fill($("version"), versions.map((v) => [v.name, v.date ? `${v.name}, ${longDate(v.date)}` : v.name]));
-    $("write").disabled = !versions.length;
-    if (!versions.length) {
+    allowWriting();
+    if (!versions.length && $("write").disabled) {
       $("release-error").textContent = "This project has no releases. Add one in Jira and set it as the fix version on your tickets.";
     }
   } catch (error) {
@@ -132,31 +182,52 @@ $("disconnect").addEventListener("click", () => {
   $("connect").hidden = false;
 });
 $("project").addEventListener("change", loadVersions);
+document.querySelectorAll("[name=kind]").forEach((radio) => radio.addEventListener("change", () => {
+  // Whatever was being written belongs to the earlier choice.
+  run += 1;
+  $("result").hidden = true;
+  if ($("auto").checked) {
+    stopWatching();
+    call("watch", { on: false }).catch(() => {});
+  }
+  showKind();
+}));
 
 // Write
 
 $("release-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const current = ++run;
+  const chosen = kind();
   const button = $("write");
   button.disabled = true;
   button.textContent = "Reading tickets…";
   $("release-error").textContent = "";
   $("result").hidden = true;
   try {
-    const release = await call("collect", {
+    const settings = {
       project: $("project").value,
       product: $("project").selectedOptions[0].dataset.name,
       version: $("version").value,
       tickets: $("tickets").value,
       pages: $("pages").value,
-      labels: $("labels").value,
-    });
+    };
+    if (chosen !== "release") {
+      const found = await call("collect-report", { ...settings, kind: chosen, ending: $("ending").value, incident: $("incident").value });
+      if (current !== run) return;
+      if (found.nothing) throw new Error(found.nothing);
+      showSources(found);
+      showSheets("report");
+      button.textContent = "Writing…";
+      await write("report", found.must_cover, current);
+      return;
+    }
+    const release = await call("collect", { ...settings, labels: $("labels").value });
     if (current !== run) return;
     const covered = release.tickets.filter((t) => t.state !== "left out");
     if (!covered.length) throw new Error("This release has no finished tickets yet.");
     showSources(release);
-    $("result").hidden = false;
+    showSheets("external", "internal");
     button.textContent = "Writing…";
     const forCustomers = covered.filter((t) => t.state === "both").length;
     await Promise.all([
@@ -166,10 +237,18 @@ $("release-form").addEventListener("submit", async (e) => {
   } catch (error) {
     if (current === run) $("release-error").textContent = error.message;
   } finally {
-    if (current === run) button.disabled = false;
-    button.textContent = "Write release notes";
+    if (current === run) {
+      allowWriting();
+      button.textContent = KINDS[chosen].action;
+    }
   }
 });
+
+function showSheets(...audiences) {
+  for (const [audience, sheet] of Object.entries(sheets)) sheet.hidden = !audiences.includes(audience);
+  $("result").classList.toggle("single", audiences.length === 1);
+  $("result").hidden = false;
+}
 
 function showSources({ tickets, pages, warnings }) {
   $("ticket-list").replaceChildren(
@@ -189,9 +268,10 @@ function showSources({ tickets, pages, warnings }) {
         button.setAttribute("aria-pressed", "false");
         button.addEventListener("click", () => trace(button));
         if (ticket.state === "both") top.append(make("span", "goes customers", "Customers"));
-        top.append(make("span", "goes team", "Team"));
+        if (ticket.state !== "report") top.append(make("span", "goes team", "Team"));
+        if (ticket.about) button.append(make("span", "why", ticket.about));
         if (ticket.state === "internal") button.append(make("span", "why", ticket.label_on === "ticket" ? "Kept internal by label" : "Kept internal by its parent's label"));
-        if (ticket.added) button.append(make("span", "why", "Added by you"));
+        if (ticket.added && !ticket.about) button.append(make("span", "why", "Added by you"));
       }
       const li = make("li");
       li.append(button);
@@ -215,13 +295,13 @@ async function write(audience, count, current) {
   sheet.classList.remove("problem");
   send.disabled = true;
   send.hidden = false;
-  if (!count) {
+  if (!count && audience === "external") {
     status.textContent = "Every ticket in this release is internal.";
     send.hidden = true;
     page.replaceChildren(make("p", "waiting", "There's nothing to tell customers about this release."));
     return;
   }
-  status.textContent = `Writing from ${plural(count, "ticket")}…`;
+  status.textContent = count ? `Writing from ${plural(count, "ticket")}…` : "Writing…";
   page.replaceChildren(make("p", "waiting", "Claude is reading the tickets and pages. A large release can take a few minutes."));
   try {
     const notes = await call("write", { audience });
@@ -244,13 +324,17 @@ function showNotes(audience, count, notes) {
   page.querySelectorAll("a").forEach((a) => Object.assign(a, { target: "_blank", rel: "noreferrer" }));
   page.prepend(make("h1", "", notes.title));
   const problems = notes.leaks.map((leak) => `Found ${leak}.`);
-  if (notes.unknown.length) problems.push(`Mentions tickets that aren't in this release: ${notes.unknown.join(", ")}.`);
+  if (notes.unknown.length) problems.push(`Mentions tickets that weren't read: ${notes.unknown.join(", ")}.`);
   if (notes.unsourced.length) problems.push(`No ticket behind: ${notes.unsourced.join(", ")}.`);
-  if (notes.missing.length && audience === "internal") problems.push(`${savedNotes ? "The sample's saved notes don't cover" : "Doesn't cover"} ${notes.missing.join(", ")}.${savedNotes ? " With your own site, Claude writes about every ticket." : ""}`);
+  problems.push(...notes.problems.map((problem) => `Check this: ${problem}`));
+  if (notes.missing.length && audience !== "external") problems.push(`${savedNotes ? "The sample's saved notes don't cover" : "Doesn't cover"} ${notes.missing.join(", ")}.${savedNotes ? " With your own site, Claude writes about every ticket." : ""}`);
   sheet.classList.toggle("problem", problems.length > 0);
   const used = count - notes.missing.length;
-  const checked = audience === "external" ? " No ticket keys or internal links found." : "";
-  status.textContent = problems.join(" ") || `Covers ${used} of ${plural(count, "ticket")}.${checked}`;
+  const checked = {
+    external: " No ticket keys or internal links found.",
+    report: " Every number and time in it is in the tickets or pages.",
+  }[audience] ?? "";
+  status.textContent = problems.join(" ") || `${count ? `Covers ${used} of ${plural(count, "ticket")}.` : ""}${checked}`.trim();
   if (audience === "external") markUnused(notes.missing);
 }
 
@@ -374,16 +458,18 @@ function announce(found) {
   button.type = "button";
   button.addEventListener("click", () => showFound(found));
   li.append(button);
-  if ($("result").hidden && !$("write").disabled) showFound(found);
+  if (kind() === "release" && $("result").hidden && !$("write").disabled) showFound(found);
 }
 
 function showFound({ release, notes, created }) {
   run += 1;
-  $("write").disabled = false;
+  allowWriting();
+  $("write").textContent = KINDS[kind()].action;
   $("release-error").textContent = "";
   showSources(release);
   const covered = release.tickets.filter((t) => t.state !== "left out");
-  for (const [audience, sheet] of Object.entries(sheets)) {
+  for (const audience of ["external", "internal"]) {
+    const sheet = sheets[audience];
     const [status, send, page] = [".status", ".send", ".page"].map((s) => sheet.querySelector(s));
     send.hidden = true;
     sheet.classList.remove("problem");
@@ -396,7 +482,7 @@ function showFound({ release, notes, created }) {
     showNotes(audience, count, notes[audience]);
     if (audience in created) showCreated(status, created[audience], "Written automatically. ");
   }
-  $("result").hidden = false;
+  showSheets("external", "internal");
 }
 
 function showCreated(status, url, lead) {

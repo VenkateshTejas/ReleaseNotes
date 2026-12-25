@@ -1,0 +1,139 @@
+{
+  "summary": "Fernway Payments 1.8.0 is planned for January 15, 2027. It adds partial refunds, deposits at booking, saved cards and invoices in the client's language. It also fixes invoice rounding, payment links that expired too early, and payout report dates. Several changes move money or store card-related data, and the tickets describe no way back for most of them. The new payment gateway is only used for test payments and stays switched off for all customers.",
+  "open_questions": [
+    "What testing was done on partial refunds, deposits and saved cards before this release, and by which team?",
+    "For deposits, who decides how early a client must cancel to get an automatic refund, and where is that set?",
+    "Where are saved cards and the 90-day gateway responses stored, and how was it checked that card numbers are removed before storage?",
+    "Saved cards are created on the current gateway, and live payments must move to the new gateway by the end of May. Will saved cards still work after the move?",
+    "Will businesses be told that payout report days and new invoice totals may differ from what they saw before?"
+  ],
+  "changes": [
+    {
+      "title": "Partial refunds",
+      "description": "Staff can open a payment, choose Refund and enter an amount. A payment can be refunded in several parts until nothing is left. Card refunds take 5 to 10 days to arrive. Cash payments can be marked as refunded, but no money moves. Payments older than 180 days can't be refunded to a card. Support's old advice to refund in full and charge again no longer applies.",
+      "tickets": [
+        "PAY-1",
+        "PAY-27"
+      ],
+      "risk": "high",
+      "risk_reason": "This moves money back to clients. A wrong amount, or refunding more than is left, would send money to the wrong place. Businesses and their clients would notice. The tickets describe no way back.",
+      "undo": ""
+    },
+    {
+      "title": "Deposits when a client books",
+      "description": "Businesses can set a deposit for each service as a fixed amount or a percentage. The deposit comes off the final bill. If the client cancels in time, the deposit is refunded automatically.",
+      "tickets": [
+        "PAY-5"
+      ],
+      "risk": "high",
+      "risk_reason": "This takes money at booking and refunds it automatically. Mistakes could charge clients wrongly, refund the wrong amount, or leave the deposit off the final bill. The tickets describe no way back.",
+      "undo": ""
+    },
+    {
+      "title": "Saved cards",
+      "description": "Clients can save a card when they pay and use it again later. This works for payment links and at the desk. Clients must tick a box to agree, because it is not ticked for them, and the date they agreed is stored. Every receipt has a link at the bottom for removing a saved card.",
+      "tickets": [
+        "PAY-33",
+        "PAY-50",
+        "PAY-49"
+      ],
+      "risk": "high",
+      "risk_reason": "This stores card details for future charges. A fault in asking for consent, storing the card or removing it could expose data or lead to charges the client did not agree to. The tickets describe no way back.",
+      "undo": ""
+    },
+    {
+      "title": "Keep gateway responses for 90 days",
+      "description": "Replies from the payment gateway (the outside service that processes card payments) are now kept for 90 days. Card numbers are removed before anything is stored.",
+      "tickets": [
+        "PAY-38"
+      ],
+      "risk": "high",
+      "risk_reason": "If card numbers were not fully removed, card data would be stored and could be exposed. This would most likely be found in a security or compliance check, not by customers.",
+      "undo": ""
+    },
+    {
+      "title": "Invoice rounding with two tax rates",
+      "description": "Invoices with two tax rates could be off by one cent because each line was rounded before adding up. Now only the total is rounded. Old invoices are not changed.",
+      "tickets": [
+        "PAY-17"
+      ],
+      "risk": "medium",
+      "risk_reason": "New invoice totals may differ by a cent from earlier invoices for the same items. Businesses checking their books may notice and ask support. The tickets describe no way back.",
+      "undo": ""
+    },
+    {
+      "title": "Payout report uses the business time zone",
+      "description": "Payments made after 11 pm showed up on the wrong day in the payout report, because the report used UTC (universal time). It now uses the business's time zone.",
+      "tickets": [
+        "PAY-41"
+      ],
+      "risk": "medium",
+      "risk_reason": "Daily totals in the payout report may change compared with earlier reports. Businesses matching payouts to their bank may notice. The tickets describe no way back.",
+      "undo": ""
+    },
+    {
+      "title": "Manager approval for large refunds",
+      "description": "Businesses can make refunds above a set amount need a manager's approval. The limit is set in Settings > Refunds and is off by default.",
+      "tickets": [
+        "PAY-48"
+      ],
+      "risk": "low",
+      "risk_reason": "It is off by default, so nothing changes unless a business turns it on. If it fails, large refunds could be blocked or could skip approval for businesses that use it.",
+      "undo": "The setting is off by default. A business that turns it on can change it in Settings > Refunds."
+    },
+    {
+      "title": "Refunds shown on the client's receipt",
+      "description": "The receipt lists each refund with its date and the amount left.",
+      "tickets": [
+        "PAY-6"
+      ],
+      "risk": "low",
+      "risk_reason": "This only changes what the receipt shows. A display mistake would confuse clients but would not move money.",
+      "undo": ""
+    },
+    {
+      "title": "Payment links last 7 days",
+      "description": "Payment links stopped working after 24 hours instead of 7 days. They now last 7 days.",
+      "tickets": [
+        "PAY-19"
+      ],
+      "risk": "low",
+      "risk_reason": "If the fix fails, links would keep expiring early and clients would need a new link. Support would hear about it.",
+      "undo": ""
+    },
+    {
+      "title": "Invoices in the client's language",
+      "description": "Staff choose a language on the client's profile, and invoices are sent in that language. English, Spanish, French and German are available.",
+      "tickets": [
+        "PAY-25"
+      ],
+      "risk": "low",
+      "risk_reason": "A wrong or missing translation would confuse clients but would not change amounts.",
+      "undo": ""
+    },
+    {
+      "title": "Faster payments list",
+      "description": "Accounts with more than 50,000 payments waited about 8 seconds for the payments list. It now takes about 1 second.",
+      "tickets": [
+        "PAY-28"
+      ],
+      "risk": "low",
+      "risk_reason": "If the change has a fault, the list could be slow or wrong for large accounts. Those businesses would notice.",
+      "undo": ""
+    },
+    {
+      "title": "Test payments through the new gateway",
+      "description": "Test payments now go through the new payment gateway. This sits behind a feature flag (an on/off switch) called gateway_v2, which stays off for every customer in this release. Live payments will start in a later release.",
+      "tickets": [
+        "PAY-13"
+      ],
+      "risk": "low",
+      "risk_reason": "Customers are not affected while the flag stays off. If the flag were turned on by mistake, live payments could go through the new gateway before it is ready.",
+      "undo": "Turn off the gateway_v2 flag."
+    }
+  ],
+  "steps": [
+    "Keep the gateway_v2 flag off for every customer in this release."
+  ],
+  "testing": []
+}

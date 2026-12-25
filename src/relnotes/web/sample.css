@@ -25,9 +25,12 @@ th, td { padding: .625rem .75rem; border-bottom: 1px solid var(--line); text-ali
 th { font-weight: 600; }
 .tickets { width: 100%; min-width: 46rem; }
 .tickets thead th { color: var(--muted); }
-.tickets td strong, .tickets td strong + span, .tickets .muted { display: block; }
+.tickets td > strong, .tickets td > strong + span, .tickets .muted { display: block; }
 .tickets td strong { font-weight: 600; }
-.tickets .muted { color: var(--muted); }
+.tickets .muted { color: var(--muted); font-size: .8125rem; }
+.tickets summary { width: fit-content; margin-top: .25rem; font-weight: 500; cursor: pointer; }
+.tickets ol { margin: .375rem 0 0; padding-left: 1.25rem; }
+.tickets ol li { margin-bottom: .375rem; }
 .key { font: 600 .8125rem/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: nowrap; }
 tr:target { background: #fff6d6; scroll-margin-top: 1rem; }
 .state { padding: .0625rem .4375rem; border-radius: 4px; background: #e8ecf0; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
@@ -48,4 +51,5 @@ article li { margin-bottom: .375rem; }
   .tickets td { padding: 0; border: 0; }
   .tickets td:nth-child(2) { order: 1; flex-basis: 100%; }
   .tickets td:empty { display: none; }
+  .tickets td .state + .muted { display: inline; margin-left: .5rem; }
 }

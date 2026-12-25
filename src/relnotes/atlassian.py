@@ -5,17 +5,18 @@ from __future__ import annotations
 import re
 import time
 from collections.abc import Iterable, Iterator
+from datetime import date, timedelta
 from typing import Any
 from urllib.parse import parse_qs, quote, urlsplit
 
 import httpx2 as httpx
 
-from relnotes.models import Page, Ticket
+from relnotes.models import Comment, Page, Ticket
 from relnotes.text import adf_to_text, storage_to_text
 
 FIELDS = [
     "summary", "issuetype", "status", "priority", "labels", "components", "description", "parent",
-    "fixVersions",
+    "fixVersions", "project", "created", "statuscategorychangedate", "resolution", "issuelinks",
 ]
 KEYS_PER_SEARCH = 100
 TICKET_KEY = re.compile(r"[A-Z][A-Z0-9_]+-\d+")
@@ -119,6 +120,25 @@ class Atlassian:
         """Tickets directly below these ones: an epic's stories, or a story's sub-tasks."""
         return self._search_keys("parent", keys)
 
+    def tickets_finished(self, project: str, start: date, end: date) -> list[Ticket]:
+        """Tickets that moved to done between these two days, and still are."""
+        return self._search_days(project, "Done", "statusCategoryChangedDate", start, end)
+
+    def tickets_reported(self, project: str, start: date, end: date) -> list[Ticket]:
+        """Tickets created between these two days that nobody has started."""
+        return self._search_days(project, "To Do", "created", start, end)
+
+    def tickets_in_progress(self, project: str) -> list[Ticket]:
+        jql = f'project = {_quote(project)} AND statusCategory = "In Progress" ORDER BY key'
+        return list(self._search(jql))
+
+    def _search_days(self, project: str, category: str, field: str, start: date, end: date) -> list[Ticket]:
+        after = end + timedelta(days=1)  # a bare date in JQL means the very start of that day
+        return list(self._search(
+            f'project = {_quote(project)} AND statusCategory = "{category}" '
+            f'AND {field} >= "{start}" AND {field} < "{after}" ORDER BY key'
+        ))
+
     def _search_keys(self, field: str, keys: Iterable[str]) -> list[Ticket]:
         keys, found = list(keys), []
         for i in range(0, len(keys), KEYS_PER_SEARCH):
@@ -156,7 +176,33 @@ class Atlassian:
             parent=(f.get("parent") or {}).get("key", ""),
             is_subtask=bool((f.get("issuetype") or {}).get("subtask")),
             versions=tuple(v["name"] for v in f.get("fixVersions") or ()),
+            project=(f.get("project") or {}).get("name", ""),
+            created=f.get("created") or "",
+            changed=f.get("statuscategorychangedate") or "",
+            resolution=(f.get("resolution") or {}).get("name", ""),
+            related=tuple(_related(f.get("issuelinks") or ())),
         )
+
+    def comments(self, key: str) -> tuple[list[Comment], int]:
+        """A ticket's comments, oldest first, and how many were skipped.
+
+        A comment that is limited to a group or role isn't for everyone in the company.
+        """
+        found, skipped, start = [], 0, 0
+        while True:
+            data = self._request(
+                "GET", f"/rest/api/3/issue/{quote(key)}/comment",
+                params={"startAt": start, "maxResults": 100, "orderBy": "created"},
+            )
+            some = data.get("comments", [])
+            for c in some:
+                if c.get("visibility"):
+                    skipped += 1
+                else:
+                    found.append(Comment(c.get("created") or "", adf_to_text(c.get("body"))[0]))
+            start += len(some)
+            if not some or start >= data.get("total", 0):
+                return found, skipped
 
     def remote_links(self, key: str) -> list[str]:
         """URLs in the ticket's "Confluence content" and "web links" sections."""
@@ -242,6 +288,13 @@ class Atlassian:
             product = "Confluence" if path.startswith("/wiki/") else "Jira"
             message = f"{product} refused the request ({response.status_code}): {_error_detail(response)}"
         raise AtlassianError(message, response.status_code)
+
+
+def _related(links: Iterable[dict]) -> Iterator[tuple[str, str]]:
+    for link in links:
+        for side in ("inward", "outward"):
+            if other := link.get(f"{side}Issue"):
+                yield (link.get("type") or {}).get(side) or "relates to", other["key"]
 
 
 def _quote(value: str) -> str:

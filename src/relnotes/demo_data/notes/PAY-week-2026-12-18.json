@@ -1,0 +1,138 @@
+{
+  "summary": "Release 1.8.0 is due January 15, 2027 and most of its work is done. This week clients gained the option to save a card and use it again, and two money-related bugs were fixed, in invoice totals and in the payout report. The main risk is the move to the new payment gateway, the service that processes card payments. It has been in progress for 74 days, is part of 1.8.0, and must be finished before the old gateway's contract ends in June. A list of all company certificates was also completed. The next one to expire is the Android app signing certificate, on February 28, 2027.",
+  "open_questions": [
+    "Will the move to the new payment gateway be finished for the 1.8.0 release on January 15, and what work is left?",
+    "Is the monthly PDF statement still planned for 1.8.0, or will it move to a later release?",
+    "The step that asks clients before saving a card is done but not assigned to any release. Will it ship in 1.8.0 together with saved cards?",
+    "Who will renew the Android app signing certificate before February 28, 2027, and when does the card gateway certificate next expire?",
+    "How many businesses use the older card reader that disconnects, and when is a fix expected?"
+  ],
+  "needs_attention": [
+    {
+      "title": "New payment gateway move is long-running and due with 1.8.0",
+      "description": "The move to the new card gateway has been in progress for 74 days. It is part of release 1.8.0, which is due in 28 days. The contract with the current gateway ends in June.",
+      "tickets": [
+        "PAY-2"
+      ]
+    },
+    {
+      "title": "Monthly PDF statement not started for 1.8.0",
+      "description": "The monthly statement as a PDF is in release 1.8.0, but no one has started it. It is low priority.",
+      "tickets": [
+        "PAY-30"
+      ]
+    },
+    {
+      "title": "Card reader disconnects after an hour",
+      "description": "This high-priority bug only affects the older card reader. Work on it has been going for 25 days. It is planned for release 1.9.0.",
+      "tickets": [
+        "PAY-40"
+      ]
+    },
+    {
+      "title": "Certificate deadlines",
+      "description": "The next certificate to expire is the Android app signing certificate, on February 28, 2027. Today the card gateway certificate has to be renewed by hand once a year. Work to renew it automatically has started.",
+      "tickets": [
+        "PAY-53",
+        "PAY-52"
+      ]
+    },
+    {
+      "title": "New high-priority search bug",
+      "description": "Searching by the last digits of a card shows the oldest payments first instead of the newest. It was reported this week as high priority and no one has started on it.",
+      "tickets": [
+        "PAY-21"
+      ]
+    }
+  ],
+  "finished": [
+    {
+      "title": "Clients can save a card",
+      "description": "Clients can save a card when they pay and use it again later, both through payment links and at the front desk. They have to tick a box to agree, since it is not ticked for them, and the date they agreed is stored. Every receipt has a link to remove a saved card.",
+      "tickets": [
+        "PAY-33",
+        "PAY-49",
+        "PAY-50"
+      ]
+    },
+    {
+      "title": "Invoice totals no longer off by a cent",
+      "description": "Invoices with two tax rates could be off by one cent because each line was rounded before being added up. Now only the total is rounded. Old invoices are not changed.",
+      "tickets": [
+        "PAY-17"
+      ]
+    },
+    {
+      "title": "Late payments show on the right day in the payout report",
+      "description": "Payments made after 11 pm showed up on the wrong day. The report used UTC, the standard world time, and it now uses the business's own time zone.",
+      "tickets": [
+        "PAY-41"
+      ]
+    },
+    {
+      "title": "Gateway responses kept for 90 days",
+      "description": "As part of the gateway move, responses from the card gateway are now stored for 90 days. Card numbers are removed before anything is stored.",
+      "tickets": [
+        "PAY-38"
+      ]
+    },
+    {
+      "title": "List of all certificates and expiry dates",
+      "description": "Eleven certificates were found and listed with the date each one expires. The list is on the platform team's page.",
+      "tickets": [
+        "PAY-53"
+      ]
+    }
+  ],
+  "in_progress": [
+    {
+      "title": "Move to the new payment gateway",
+      "description": "Engineering is replacing the current card gateway before its contract ends in June. This work is planned for release 1.8.0.",
+      "tickets": [
+        "PAY-2"
+      ]
+    },
+    {
+      "title": "Send payments to accounting software",
+      "description": "Payments will be sent to the two most requested accounting products first.",
+      "tickets": [
+        "PAY-11"
+      ]
+    },
+    {
+      "title": "Split a bill between two cards",
+      "description": "This lets couples and groups pay one bill with two cards. It is planned for release 1.9.0.",
+      "tickets": [
+        "PAY-15"
+      ]
+    },
+    {
+      "title": "Fix for older card reader disconnects",
+      "description": "The older card reader disconnects after about an hour. A fix is planned for release 1.9.0.",
+      "tickets": [
+        "PAY-40"
+      ]
+    },
+    {
+      "title": "Blank print preview in Firefox",
+      "description": "Print preview shows a blank page in Firefox but works in other browsers.",
+      "tickets": [
+        "PAY-34"
+      ]
+    },
+    {
+      "title": "Alerts for failed payments",
+      "description": "The on-call engineer will be paged if more than 5 percent of payments fail.",
+      "tickets": [
+        "PAY-39"
+      ]
+    },
+    {
+      "title": "Automatic renewal of the gateway certificate",
+      "description": "The certificate used to sign requests to the card gateway has to be replaced once a year, and today someone has to remember to do it. This work will make the renewal automatic.",
+      "tickets": [
+        "PAY-52"
+      ]
+    }
+  ]
+}

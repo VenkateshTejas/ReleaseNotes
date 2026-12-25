@@ -1,51 +1,51 @@
-Issue ID,Issue Key,Issue Type,Summary,Description,Priority,Status,Fix Version,Labels,Parent
-101,PAY-1,Epic,Partial refunds,Staff can give back part of a payment. Until now they had to refund it all and charge again.,High,Done,1.8.0,,
-102,PAY-2,Epic,Move to the new payment gateway,Replaces the current card gateway. The contract with the old one ends in June.,Highest,In Progress,1.8.0,internal-only,
-103,PAY-3,Epic,Gift cards,Sell and accept gift cards.,High,To Do,,,
-104,PAY-4,Task,Archive invoices older than seven years,Check the rules in each country first.,Low,To Do,,,
-105,PAY-5,Story,Take a deposit when a client books,"Set a fixed amount or a percentage for each service. The deposit comes off the final bill. If the client cancels in time, it is refunded automatically.",High,Done,1.8.0,,
-106,PAY-6,Story,Show refunds on the client's receipt,The receipt lists each refund with its date and the amount left.,Medium,Done,1.8.0,,101
-107,PAY-7,Story,Automatic reminders for unpaid invoices,"After 7, 14 and 30 days.",Medium,To Do,1.9.0,,
-108,PAY-8,Story,Round up for charity,Asked for by one large customer.,Low,To Do,,,
-109,PAY-9,Bug,Two receipts sent when the page is refreshed,The receipt is now sent once for each payment.,High,Done,1.7.0,,
-110,PAY-10,Story,Pay by bank transfer,Show our account details and match the payment by reference.,Medium,To Do,,,
-111,PAY-11,Story,Send payments to accounting software,Start with the two most requested products.,High,In Progress,,,
-112,PAY-12,Story,Payment links,Send a link by email so the client can pay from home.,High,Done,1.7.0,,
-113,PAY-13,Task,Send test payments through the new gateway,Behind the flag gateway_v2. Off for every customer in this release.,High,Done,1.8.0,,102
-114,PAY-14,Task,Yearly card security review,Forms are due in March.,High,To Do,,internal-only,
-115,PAY-15,Story,Split a bill between two cards,Common for couples and groups.,Medium,In Progress,1.9.0,,
-116,PAY-16,Story,Let clients see all their invoices in one place,"A page with no password, opened from an email link.",Medium,To Do,,,
-117,PAY-17,Bug,Invoice total is off by a cent with two tax rates,Each line was rounded before adding up. Now only the total is rounded. Old invoices are not changed.,High,Done,1.8.0,,
-118,PAY-18,Bug,Discount applied twice on edited invoices,Editing an invoice added the discount again.,Medium,Done,1.7.0,,
-119,PAY-19,Bug,Payment links expire too early,Links stopped working after 24 hours instead of 7 days.,Medium,Done,1.8.0,,
-120,PAY-20,Bug,Misaligned column on the tax report,The heading was one column to the left.,Low,Done,,,
-121,PAY-21,Bug,Search by card ending returns old payments first,Newest should be at the top.,High,To Do,,,
-122,PAY-22,Story,Show the exchange rate on foreign payments,Use the rate from the day of payment.,Low,To Do,,,
-123,PAY-23,Story,Pay in instalments,Three or six monthly payments.,Medium,To Do,,,
-124,PAY-24,Story,Add a tip at checkout,Three suggested amounts or a custom one.,Medium,Done,1.7.0,,
-125,PAY-25,Story,Send invoices in the client's language,"Choose the language on the client's profile. Available in English, Spanish, French and German.",Medium,Done,1.8.0,,
-126,PAY-26,Story,Add a logo to receipts,Invoices already have one.,Low,To Do,,,
-127,PAY-27,Story,Refund part of a payment,"Open a payment and choose Refund, then enter an amount. A payment can be refunded in several parts until nothing is left. Card refunds take 5 to 10 days to arrive.",High,Done,1.8.0,,101
-128,PAY-28,Task,Load the payments list faster,"Accounts with more than 50,000 payments waited about 8 seconds. It now takes about 1 second.",Medium,Done,1.8.0,,
-129,PAY-29,Story,Sell a gift card at the desk,Fixed amounts to begin with.,High,To Do,1.9.0,,103
-130,PAY-30,Story,Monthly statement as a PDF,"One file with every invoice, payment and refund for a client.",Low,To Do,1.8.0,,
-131,PAY-31,Task,Send live payments through the new gateway,Start with 1 percent of traffic.,Highest,To Do,,,102
-132,PAY-32,Story,Refund to a gift card,Depends on the gift card work.,Low,To Do,1.9.0,,101
-133,PAY-33,Story,Save a card for next time,Clients can save a card when they pay and use it again later. Works for payment links and at the desk.,High,Done,1.8.0,,
-134,PAY-34,Bug,Print preview is blank in Firefox,Works in other browsers.,Medium,In Progress,,,
-135,PAY-35,Story,Add a reference number to invoices,Shown at the top right.,Low,Done,1.7.0,,
-136,PAY-36,Bug,Notes field cuts off after 200 characters,There is no warning when it happens.,Low,To Do,,,
-137,PAY-37,Story,Set a credit limit for a client,Stop new invoices once it is reached.,Medium,To Do,,,
-138,PAY-38,Task,Keep gateway responses for 90 days,Card numbers are removed before anything is stored.,Medium,Done,1.8.0,,102
-139,PAY-39,Task,Alert the team when payments fail,Page the on-call person if more than 5 percent fail.,Medium,In Progress,,internal-only,
-140,PAY-40,Bug,Card reader disconnects after an hour,Only the older reader is affected.,High,In Progress,1.9.0,,
-141,PAY-41,Bug,Payments after 11 pm appear on the wrong day in the payout report,The report used UTC. It now uses the time zone of the business.,Medium,Done,1.8.0,,
-142,PAY-42,Bug,Dates on invoices use the wrong format in Canada,"Should be year, month, day.",Low,To Do,,,
-143,PAY-43,Task,Write help pages for disputes,Explain what a chargeback is and what to send.,Medium,To Do,,,
-144,PAY-44,Task,Rename Transactions to Payments,Matches what customers call it.,Low,Done,1.7.0,,
-145,PAY-45,Task,Remove the old export screen,Nobody has opened it for six months.,Low,Done,,,
-146,PAY-46,Story,Check the balance of a gift card,"By card number, without signing in.",Medium,To Do,,,103
-147,PAY-47,Bug,Currency symbol missing for Swiss francs,Shows a blank space instead of CHF.,Medium,To Do,,,
-148,PAY-48,Story,Ask a manager to approve large refunds,Refunds above a set amount need a manager's approval. The limit is in Settings > Refunds and is off by default.,Medium,Done,,,101
-149,PAY-49,Sub-task,Let clients remove a saved card,There is a link at the bottom of every receipt.,Medium,Done,1.8.0,,133
-150,PAY-50,Sub-task,Ask before saving a card,The box is not ticked for them. We store the date they agreed.,High,Done,,,133
+Issue ID,Issue Key,Issue Type,Summary,Description,Priority,Status,Fix Version,Labels,Parent,Created,Status Changed
+101,PAY-1,Epic,Partial refunds,Staff can give back part of a payment. Until now they had to refund it all and charge again.,High,Done,1.8.0,,,2026-09-01,2026-12-04
+102,PAY-2,Epic,Move to the new payment gateway,Replaces the current card gateway. The contract with the old one ends in June.,Highest,In Progress,1.8.0,internal-only,,2026-07-29,2026-10-05
+103,PAY-3,Epic,Gift cards,Sell and accept gift cards.,High,To Do,,,,2026-04-10,2026-04-10
+104,PAY-4,Task,Archive invoices older than seven years,Check the rules in each country first.,Low,To Do,,,,2026-08-28,2026-08-28
+105,PAY-5,Story,Take a deposit when a client books,"Set a fixed amount or a percentage for each service. The deposit comes off the final bill. If the client cancels in time, it is refunded automatically.",High,Done,1.8.0,,,2026-10-29,2026-12-01
+106,PAY-6,Story,Show refunds on the client's receipt,The receipt lists each refund with its date and the amount left.,Medium,Done,1.8.0,,101,2026-09-25,2026-11-30
+107,PAY-7,Story,Automatic reminders for unpaid invoices,"After 7, 14 and 30 days.",Medium,To Do,1.9.0,,,2026-10-30,2026-10-30
+108,PAY-8,Story,Round up for charity,Asked for by one large customer.,Low,To Do,,,,2026-04-02,2026-04-02
+109,PAY-9,Bug,Two receipts sent when the page is refreshed,The receipt is now sent once for each payment.,High,Done,1.7.0,,,2026-10-14,2026-11-10
+110,PAY-10,Story,Pay by bank transfer,Show our account details and match the payment by reference.,Medium,To Do,,,,2026-10-16,2026-10-16
+111,PAY-11,Story,Send payments to accounting software,Start with the two most requested products.,High,In Progress,,,,2026-10-16,2026-12-07
+112,PAY-12,Story,Payment links,Send a link by email so the client can pay from home.,High,Done,1.7.0,,,2026-10-15,2026-10-29
+113,PAY-13,Task,Send test payments through the new gateway,Behind the flag gateway_v2. Off for every customer in this release.,High,Done,1.8.0,,102,2026-10-20,2026-12-07
+114,PAY-14,Task,Yearly card security review,Forms are due in March.,High,To Do,,internal-only,,2026-03-13,2026-03-13
+115,PAY-15,Story,Split a bill between two cards,Common for couples and groups.,Medium,In Progress,1.9.0,,,2026-11-03,2026-12-14
+116,PAY-16,Story,Let clients see all their invoices in one place,"A page with no password, opened from an email link.",Medium,To Do,,,,2026-05-27,2026-05-27
+117,PAY-17,Bug,Invoice total is off by a cent with two tax rates,Each line was rounded before adding up. Now only the total is rounded. Old invoices are not changed.,High,Done,1.8.0,,,2026-11-13,2026-12-14
+118,PAY-18,Bug,Discount applied twice on edited invoices,Editing an invoice added the discount again.,Medium,Done,1.7.0,,,2026-09-03,2026-10-12
+119,PAY-19,Bug,Payment links expire too early,Links stopped working after 24 hours instead of 7 days.,Medium,Done,1.8.0,,,2026-09-21,2026-11-17
+120,PAY-20,Bug,Misaligned column on the tax report,The heading was one column to the left.,Low,Done,,,,2026-08-19,2026-10-20
+121,PAY-21,Bug,Search by card ending returns old payments first,Newest should be at the top.,High,To Do,,,,2026-12-17,2026-12-17
+122,PAY-22,Story,Show the exchange rate on foreign payments,Use the rate from the day of payment.,Low,To Do,,,,2026-07-06,2026-07-06
+123,PAY-23,Story,Pay in instalments,Three or six monthly payments.,Medium,To Do,,,,2026-09-21,2026-09-21
+124,PAY-24,Story,Add a tip at checkout,Three suggested amounts or a custom one.,Medium,Done,1.7.0,,,2026-10-15,2026-10-30
+125,PAY-25,Story,Send invoices in the client's language,"Choose the language on the client's profile. Available in English, Spanish, French and German.",Medium,Done,1.8.0,,,2026-10-02,2026-12-01
+126,PAY-26,Story,Add a logo to receipts,Invoices already have one.,Low,To Do,,,,2026-09-23,2026-09-23
+127,PAY-27,Story,Refund part of a payment,"Open a payment and choose Refund, then enter an amount. A payment can be refunded in several parts until nothing is left. Card refunds take 5 to 10 days to arrive.",High,Done,1.8.0,,101,2026-11-19,2026-12-03
+128,PAY-28,Task,Load the payments list faster,"Accounts with more than 50,000 payments waited about 8 seconds. It now takes about 1 second.",Medium,Done,1.8.0,,,2026-11-02,2026-11-20
+129,PAY-29,Story,Sell a gift card at the desk,Fixed amounts to begin with.,High,To Do,1.9.0,,103,2026-10-08,2026-10-08
+130,PAY-30,Story,Monthly statement as a PDF,"One file with every invoice, payment and refund for a client.",Low,To Do,1.8.0,,,2026-07-22,2026-07-22
+131,PAY-31,Task,Send live payments through the new gateway,Start with 1 percent of traffic.,Highest,To Do,,,102,2026-09-30,2026-09-30
+132,PAY-32,Story,Refund to a gift card,Depends on the gift card work.,Low,To Do,1.9.0,,101,2026-09-01,2026-09-01
+133,PAY-33,Story,Save a card for next time,Clients can save a card when they pay and use it again later. Works for payment links and at the desk.,High,Done,1.8.0,,,2026-10-15,2026-12-17
+134,PAY-34,Bug,Print preview is blank in Firefox,Works in other browsers.,Medium,In Progress,,,,2026-12-11,2026-12-16
+135,PAY-35,Story,Add a reference number to invoices,Shown at the top right.,Low,Done,1.7.0,,,2026-09-03,2026-10-29
+136,PAY-36,Bug,Notes field cuts off after 200 characters,There is no warning when it happens.,Low,To Do,,,,2026-05-18,2026-05-18
+137,PAY-37,Story,Set a credit limit for a client,Stop new invoices once it is reached.,Medium,To Do,,,,2026-04-13,2026-04-13
+138,PAY-38,Task,Keep gateway responses for 90 days,Card numbers are removed before anything is stored.,Medium,Done,1.8.0,,102,2026-10-15,2026-12-15
+139,PAY-39,Task,Alert the team when payments fail,Page the on-call person if more than 5 percent fail.,Medium,In Progress,,internal-only,,2026-10-15,2026-12-10
+140,PAY-40,Bug,Card reader disconnects after an hour,Only the older reader is affected.,High,In Progress,1.9.0,,,2026-10-26,2026-11-23
+141,PAY-41,Bug,Payments after 11 pm appear on the wrong day in the payout report,The report used UTC. It now uses the time zone of the business.,Medium,Done,1.8.0,,,2026-10-23,2026-12-18
+142,PAY-42,Bug,Dates on invoices use the wrong format in Canada,"Should be year, month, day.",Low,To Do,,,,2026-11-05,2026-11-05
+143,PAY-43,Task,Write help pages for disputes,Explain what a chargeback is and what to send.,Medium,To Do,,,,2026-06-03,2026-06-03
+144,PAY-44,Task,Rename Transactions to Payments,Matches what customers call it.,Low,Done,1.7.0,,,2026-08-12,2026-10-21
+145,PAY-45,Task,Remove the old export screen,Nobody has opened it for six months.,Low,Done,,,,2026-07-28,2026-09-10
+146,PAY-46,Story,Check the balance of a gift card,"By card number, without signing in.",Medium,To Do,,,103,2026-09-07,2026-09-07
+147,PAY-47,Bug,Currency symbol missing for Swiss francs,Shows a blank space instead of CHF.,Medium,To Do,,,,2026-12-15,2026-12-15
+148,PAY-48,Story,Ask a manager to approve large refunds,Refunds above a set amount need a manager's approval. The limit is in Settings > Refunds and is off by default.,Medium,Done,,,101,2026-10-15,2026-12-04
+149,PAY-49,Sub-task,Let clients remove a saved card,There is a link at the bottom of every receipt.,Medium,Done,1.8.0,,133,2026-10-15,2026-12-16
+150,PAY-50,Sub-task,Ask before saving a card,The box is not ticked for them. We store the date they agreed.,High,Done,,,133,2026-11-19,2026-12-15

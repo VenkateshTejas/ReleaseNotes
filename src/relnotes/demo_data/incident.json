@@ -1,0 +1,91 @@
+{
+  "key": "PAY-51",
+  "tickets": [
+    {
+      "Issue ID": "151",
+      "Issue Key": "PAY-51",
+      "Issue Type": "Bug",
+      "Summary": "Card payments failed for 47 minutes",
+      "Description": "Every card payment was declined from 09:05 to 09:52 on December 9, at the desk and through payment links. Cash payments still worked.",
+      "Priority": "Highest",
+      "Status": "Done",
+      "Fix Version": "",
+      "Labels": "incident",
+      "Parent": "",
+      "Created": "2026-12-09T09:12:00.000-0500",
+      "Status Changed": "2026-12-09T10:25:00.000-0500"
+    },
+    {
+      "Issue ID": "152",
+      "Issue Key": "PAY-52",
+      "Issue Type": "Task",
+      "Summary": "Renew the gateway certificate automatically",
+      "Description": "The certificate we use to sign requests to the card gateway has to be replaced once a year. Today someone has to remember it.",
+      "Priority": "High",
+      "Status": "In Progress",
+      "Fix Version": "",
+      "Labels": "internal-only",
+      "Parent": "",
+      "Created": "2026-12-09",
+      "Status Changed": "2026-12-14"
+    },
+    {
+      "Issue ID": "153",
+      "Issue Key": "PAY-53",
+      "Issue Type": "Task",
+      "Summary": "List every certificate and the day it ends",
+      "Description": "Eleven found. The next one to end is the Android signing certificate on February 28, 2027. The list is on the platform team's page.",
+      "Priority": "High",
+      "Status": "Done",
+      "Fix Version": "",
+      "Labels": "internal-only",
+      "Parent": "",
+      "Created": "2026-12-11",
+      "Status Changed": "2026-12-16"
+    }
+  ],
+  "related": [
+    "PAY-39",
+    "PAY-52",
+    "PAY-53"
+  ],
+  "comments": [
+    {
+      "time": "2026-12-09T09:14:00.000-0500",
+      "text": "Support: four salons say every card is declined. Cash works. The first call came in at 09:08."
+    },
+    {
+      "time": "2026-12-09T09:21:00.000-0500",
+      "text": "Payments team: confirmed. All card payments have failed since 09:05. The gateway answers \"certificate not valid\"."
+    },
+    {
+      "time": "2026-12-09T09:33:00.000-0500",
+      "text": "Found it. The certificate we use to sign requests to the card gateway ended at 09:05 today. The reminder emails went to a shared mailbox that was closed in September, so nobody saw them."
+    },
+    {
+      "time": "2026-12-09T09:40:00.000-0500",
+      "text": "Support: status page updated."
+    },
+    {
+      "time": "2026-12-09T09:47:00.000-0500",
+      "text": "New certificate created with the steps in the runbook and installed on the first payment server. A test payment went through."
+    },
+    {
+      "time": "2026-12-09T09:52:00.000-0500",
+      "text": "Installed on all payment servers. Card payments are working again."
+    },
+    {
+      "time": "2026-12-09T10:25:00.000-0500",
+      "text": "No failed payments since 09:52. Closing this. 1,340 payments failed at 212 businesses. Nobody was charged twice, because the gateway refused them before any money moved."
+    },
+    {
+      "time": "2026-12-09T11:40:00.000-0500",
+      "text": "Support has replied to all 37 businesses that wrote in."
+    }
+  ],
+  "page": {
+    "id": "90207",
+    "title": "Card payments outage on December 9: review notes",
+    "body": "<p>Internal only. Review held on December 11 with payments, platform and support.</p><p><strong>What went well</strong></p><ul><li>Support saw that the calls had one cause within 6 minutes.</li><li>The steps for a new certificate were in the runbook and worked the first time.</li></ul><p><strong>What to improve</strong></p><ul><li>We heard about it from customers. There is no alert when payments fail.</li><li>The date the certificate ends was only in emails to one mailbox.</li><li>The status page was updated 35 minutes after the first failure.</li></ul><p><strong>Decisions</strong></p><ul><li>Finish the alert for failed payments before the end of the year.</li><li>Renew this certificate automatically.</li><li>List every other certificate and the day it ends.</li></ul>"
+  }
+}

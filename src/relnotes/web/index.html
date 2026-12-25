@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Release notes from Jira and Confluence</title>
+<title>Release notes and reports from Jira and Confluence</title>
 <link rel="stylesheet" href="app.css">
 <script src="app.js" defer></script>
 </head>
@@ -11,8 +11,8 @@
 
 <main id="connect" class="connect">
   <div class="pitch">
-    <h1>Release notes, written from your Jira&nbsp;tickets</h1>
-    <p>Connect your site and pick a release. You get one version for customers and one for your team, saved in Confluence as drafts for you to review.</p>
+    <h1>Release notes and reports, written from your Jira&nbsp;tickets</h1>
+    <p>Connect your site and choose what to write: release notes for customers and your team, or a weekly status, incident report or change record for people inside the company. Each one is saved in Confluence as a draft for you to review.</p>
     <button type="button" class="primary" id="use-sample">Try the sample company</button>
     <p class="hint">Fernway is a made-up company with four products. You don't need an account.</p>
   </div>
@@ -42,21 +42,31 @@
   </header>
 
   <form id="release-form" class="setup">
+    <fieldset class="kinds">
+      <legend>What to write</legend>
+      <label><input type="radio" name="kind" value="release" checked> Release notes</label>
+      <label><input type="radio" name="kind" value="week"> Weekly status</label>
+      <label><input type="radio" name="kind" value="incident"> Incident report</label>
+      <label><input type="radio" name="kind" value="change"> Change approval record</label>
+    </fieldset>
+    <p class="hint" id="kind-hint"></p>
     <div class="fields">
-      <div><label for="project">Jira project</label><select id="project"></select></div>
-      <div><label for="version">Release</label><select id="version"></select></div>
+      <div data-for="release week change"><label for="project">Jira project</label><select id="project"></select></div>
+      <div data-for="release change"><label for="version">Release</label><select id="version"></select></div>
+      <div data-for="week"><label for="ending">Last day of the week</label><input type="date" id="ending"></div>
+      <div data-for="incident"><label for="incident">Incident ticket</label><input id="incident" placeholder="ABC-12 or a link" autocomplete="off" spellcheck="false"></div>
       <div><label for="space">Confluence space for drafts</label><select id="space"></select></div>
-      <button type="submit" class="primary" id="write">Write release notes</button>
+      <button type="submit" class="primary" id="write"></button>
     </div>
-    <details id="options">
-      <summary>Add tickets and pages, or keep some internal</summary>
+    <details id="options" data-for="release incident change">
+      <summary id="options-title"></summary>
       <div class="fields">
         <div><label for="tickets">Extra tickets</label><textarea id="tickets" rows="2" placeholder="ABC-12, ABC-15" spellcheck="false"></textarea></div>
         <div><label for="pages">Extra Confluence pages</label><textarea id="pages" rows="2" placeholder="One link per line" spellcheck="false"></textarea></div>
-        <div><label for="labels">Labels that keep a ticket internal</label><input id="labels" spellcheck="false"></div>
+        <div data-for="release"><label for="labels">Labels that keep a ticket internal</label><input id="labels" spellcheck="false"></div>
       </div>
     </details>
-    <div class="auto">
+    <div class="auto" data-for="release">
       <label class="switch"><input type="checkbox" id="auto"> Write drafts automatically when a version is released in Jira</label>
       <div id="auto-on" hidden>
         <p class="hint" id="auto-status"></p>
@@ -89,6 +99,15 @@
     <article class="sheet internal" data-audience="internal" aria-labelledby="internal-title">
       <header>
         <h2 id="internal-title">For your team</h2>
+        <button type="button" class="send" disabled>Create draft in Confluence</button>
+        <p class="status" role="status"></p>
+      </header>
+      <div class="page"></div>
+    </article>
+
+    <article class="sheet internal" data-audience="report" aria-labelledby="report-title" hidden>
+      <header>
+        <h2 id="report-title">For internal stakeholders only</h2>
         <button type="button" class="send" disabled>Create draft in Confluence</button>
         <p class="status" role="status"></p>
       </header>

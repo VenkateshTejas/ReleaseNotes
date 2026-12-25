@@ -1,11 +1,19 @@
-# Release notes from Jira and Confluence
+# Release notes and internal reports from Jira and Confluence
 
 Writing release notes usually means someone opening every ticket in a release, working out what it
-means, and writing it up twice: once for customers and once for the company. This tool does the
-first draft.
+means, and writing it up twice: once for customers and once for the company. Status updates, incident
+reports and change approvals take the same kind of reading. This tool does the first draft.
 
-Connect a Jira and Confluence site, pick a release, and it writes both versions and saves them in
-Confluence as unpublished drafts. A person reviews and publishes them.
+Connect a Jira and Confluence site and choose what to write:
+
+| Document | Who it's for |
+| --- | --- |
+| Release notes | One version for customers, one for the team |
+| Weekly status | Internal stakeholders only |
+| Incident report | Internal stakeholders only |
+| Change approval record | Internal stakeholders only |
+
+Everything is saved in Confluence as an unpublished draft. A person reviews and publishes it.
 
 ![The app showing a release's tickets beside the customer and team release notes](docs/app.jpg)
 
@@ -21,7 +29,7 @@ python3 -m venv .venv
 .venv/bin/relnotes-app
 ```
 
-Choose **Try the sample company**. Fernway is made up, with four products, 159 tickets, and stand-ins
+Choose **Try the sample company**. Fernway is made up, with four products, 162 tickets, and stand-ins
 for Jira and Confluence that you can open and look around in.
 
 1. Pick a product and a release, then choose **Write release notes**. Select any ticket to see what
@@ -29,8 +37,10 @@ for Jira and Confluence that you can open and look around in.
 2. Choose **Create draft in Confluence**, then open the draft in the sample Confluence.
 3. Turn on **Write drafts automatically when a version is released in Jira**, then select
    **Release 3.2.0 in the sample Jira**. Both versions appear a moment later.
+4. Under **What to write**, try the other three documents. The incident is a 47-minute payment outage,
+   and its ticket, comments and review page are all in the sample Jira and Confluence.
 
-Claude wrote the sample's notes earlier from these same tickets, using this tool's instructions. They
+Claude wrote the sample's documents earlier from these same tickets, using this tool's instructions. They
 are saved in the project, so the sample works offline and costs nothing. Finding the tickets, keeping
 internal work out and running the checks all happen live.
 
@@ -38,9 +48,12 @@ The command line has the sample too:
 
 ```bash
 .venv/bin/relnotes 3.2.0 --demo
+.venv/bin/relnotes-report week --demo
+.venv/bin/relnotes-report incident PAY-51 --demo
+.venv/bin/relnotes-report change 3.2.0 --demo
 ```
 
-## What it does
+## Release notes
 
 - **Finds the work.** It reads finished tickets from the fix version, the Confluence pages they link
   to, and any extra tickets or pages you add.
@@ -57,6 +70,26 @@ The command line has the sample too:
 - **Never publishes.** Pages are only ever created as drafts.
 - **Can run by itself.** Turn on automatic drafts and both versions are written when someone releases
   a version in Jira. This is off unless you choose it.
+
+## Internal documents
+
+![An incident report in the app, beside the tickets and page it was written from](docs/incident.jpg)
+
+| | What it reads | What it writes |
+| --- | --- | --- |
+| **Weekly status** | Tickets finished or reported in seven days, work in progress, and the next releases | What needs attention, what was finished, what is in progress |
+| **Incident report** | The incident's ticket, its comments, linked tickets and Confluence pages | Impact, timeline, cause, fix, what to improve, follow-up work |
+| **Change approval record** | The same tickets and pages as the release notes | Each change with its risk and how to undo it, the steps, the testing, and a blank approval table |
+
+- **They are for internal stakeholders only.** They include internal tickets, there is no customer
+  version, and both the title and the first line say so. Choose a Confluence space that customers
+  can't open.
+- **They don't fill gaps.** If the tickets don't give a cause, a test or a way to undo a change, the
+  document says that and lists it as an open question.
+- **Numbers and times are checked.** Ordinary code looks for each one in the tickets and pages, and
+  points out any it can't find. It also points out tickets that are missing or made up.
+- **Risk levels are Claude's suggestion**, with the reason beside each one. The approver decides.
+- **Restricted comments are skipped.** Jira comments limited to a role or group aren't read.
 
 ## Connect a real site
 
@@ -115,6 +148,17 @@ settings from `.env`.
 `--dry-run` writes local previews and creates nothing in Confluence. The command exits with code 2 if
 the customer version fails the leak check.
 
+The internal documents have their own command. Add `--dry-run` to these as well.
+
+```bash
+.venv/bin/relnotes-report week
+.venv/bin/relnotes-report week --ending 2026-12-18
+.venv/bin/relnotes-report incident ABC-51
+.venv/bin/relnotes-report change 2.4.0
+```
+
+To get the weekly status every Friday, run the first one from a scheduler such as cron.
+
 ## How it works
 
 ```
@@ -130,9 +174,10 @@ Confluence  ───┘                 └─ minus internal ones ─► Claud
 | `writer.py` | Instructions for Claude, and the two ways to reach it |
 | `checks.py` | Coverage and leak checks |
 | `pipeline.py` | Writes and checks one version |
+| `reports/` | The three internal documents: what each one reads, asks for and shows |
 | `watch.py` | Automatic drafts, and the `relnotes-watch` command |
 | `app.py`, `web/` | Web app |
-| `cli.py` | Command line |
+| `cli.py`, `report_cli.py` | Command line |
 | `demo.py`, `demo_data/` | Sample company, also used by the tests |
 | `sample_pages.py` | The sample's Jira and Confluence pages |
 
@@ -146,8 +191,8 @@ these are the next steps:
 
 ## Limits
 
-- Reading a live Jira and Confluence site, and writing with Claude Code, have been tested. Creating
-  drafts and writing through the Claude API have only been tested against stand-ins.
+- Reading a live Jira and Confluence site, and writing all four documents with Claude Code, have been
+  tested. Creating drafts and writing through the Claude API have only been tested against stand-ins.
 - The leak check looks for ticket keys and links to your site. It can't recognise a code name or a
   customer's name, so read the customer version before publishing it.
 - A finished child with no fix version counts as part of its parent's release, even if it shipped
@@ -156,6 +201,10 @@ these are the next steps:
   pages.
 - Automatic drafts don't check for notes you already created by hand for the same release.
 - If an internal ticket has an effect customers will notice, the customer version won't mention it.
+- A weekly status for an earlier week shows work in progress as it is today, because Jira's search
+  can't look back. It doesn't read Confluence pages.
+- The number check looks for each number anywhere in the tickets and pages. It can't tell whether a
+  real number is used in the wrong place.
 - Short Confluence links (`/wiki/x/...`) aren't followed. Use the full page address.
 
 ## Tests

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "relnotes"
 version = "0.1.0"
-description = "Drafts internal and external release notes in Confluence from Jira tickets and Confluence pages"
+description = "Drafts release notes and internal reports in Confluence from Jira tickets and Confluence pages"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -22,6 +22,7 @@ dev = ["pytest"]
 [project.scripts]
 relnotes = "relnotes.cli:main"
 relnotes-app = "relnotes.app:main"
+relnotes-report = "relnotes.report_cli:main"
 relnotes-watch = "relnotes.watch:main"
 
 [tool.setuptools.packages.find]

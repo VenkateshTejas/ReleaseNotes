@@ -1,0 +1,74 @@
+{
+  "summary": "Fernway Mobile 5.0.0 is planned for November 12, 2026. It has six finished tickets. The biggest change is that staff can now take card payments in the app with the small card reader. It also fixes people being signed out after every app update. The other changes are calling or texting a client from an appointment, a smaller download, better search for accented names and a keyboard layout fix. The tickets don't describe any testing, release steps or ways to undo these changes.",
+  "open_questions": [
+    "How was taking payments with the card reader tested, and was it tested with real transactions?",
+    "If payments go wrong after release, can the feature be switched off without pulling the whole app version?",
+    "Will the fix for being signed out after updates sign everyone out once when they install 5.0.0?",
+    "What was removed or changed to make the download smaller, and has the whole app been checked for anything missing?",
+    "Will 5.0.0 be released to all users at once or to a small group first?"
+  ],
+  "changes": [
+    {
+      "title": "Take a payment in the app",
+      "description": "Staff can take a card payment inside the app. It works with the small card reader.",
+      "tickets": [
+        "MOB-20"
+      ],
+      "risk": "high",
+      "risk_reason": "This feature moves money. A fault could charge clients the wrong amount or fail to record payments, and clients and finance staff would notice.",
+      "undo": ""
+    },
+    {
+      "title": "Stay signed in after app updates",
+      "description": "People were signed out after every app update and had to enter their password again. This change fixes that.",
+      "tickets": [
+        "MOB-44"
+      ],
+      "risk": "medium",
+      "risk_reason": "This changes how the app keeps people signed in. A mistake could sign users out or stop them signing in, and users would notice right away. Signing in again is probably a workaround, but the tickets don't confirm it.",
+      "undo": ""
+    },
+    {
+      "title": "Smaller app download",
+      "description": "The app download goes from 92 MB to 61 MB.",
+      "tickets": [
+        "MOB-41"
+      ],
+      "risk": "medium",
+      "risk_reason": "The tickets don't say how the size was cut. If something the app needs was removed, a feature could break, and users would notice when they use it.",
+      "undo": ""
+    },
+    {
+      "title": "Call or text a client from an appointment",
+      "description": "Staff can tap a client's phone number on an appointment to call or text them.",
+      "tickets": [
+        "MOB-9"
+      ],
+      "risk": "low",
+      "risk_reason": "If it fails, staff can still dial the number by hand.",
+      "undo": ""
+    },
+    {
+      "title": "Search finds names with accents",
+      "description": "Search now matches accented spellings. For example, searching Zoe also finds the accented spelling of the name.",
+      "tickets": [
+        "MOB-38"
+      ],
+      "risk": "low",
+      "risk_reason": "At worst, search results could be slightly wrong. Staff would notice and could search another way.",
+      "undo": ""
+    },
+    {
+      "title": "Extra space under the keyboard",
+      "description": "This fixes extra empty space under the on-screen keyboard. The problem only happened on phones with a notch, which is the cut-out at the top of the screen.",
+      "tickets": [
+        "MOB-17"
+      ],
+      "risk": "low",
+      "risk_reason": "This only changes how the screen looks on some phones.",
+      "undo": ""
+    }
+  ],
+  "steps": [],
+  "testing": []
+}
