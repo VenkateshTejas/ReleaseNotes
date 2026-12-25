@@ -1,0 +1,53 @@
+{
+  "summary": "You can now edit up to 500 inventory items at once and get a daily email when items run low. Search is much faster on large catalogues. This release also fixes CSV exports that dropped leading zeros from SKUs, along with problems in scheduled report emails and the barcode scanner.",
+  "new_features": [
+    {
+      "title": "Edit many items at once",
+      "description": "Select up to 500 items in the inventory list and change their location, supplier or reorder level together. You see a summary of the changes before you save, and you can undo them for 10 minutes afterwards.",
+      "tickets": [
+        "SHELF-201"
+      ]
+    },
+    {
+      "title": "Low-stock email alerts",
+      "description": "Get one email a day, at 08:00 in your account's time zone, listing every item that is below its reorder level. Alerts are off by default, and you can turn them on in Settings > Notifications. Every email has a one-click unsubscribe link.",
+      "tickets": [
+        "SHELF-202",
+        "SHELF-203"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Faster search on large catalogues",
+      "description": "Searching a catalogue of more than 50,000 items used to take about 6 seconds. In our tests on a catalogue of 80,000 items, results now appear in under a second.",
+      "tickets": [
+        "SHELF-204"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "CSV exports keep leading zeros in SKUs",
+      "description": "A SKU such as 00417 was exported as 417, so importing the file again created duplicate items. New exports keep the full SKU, but files you exported before this release still have the problem, so export them again before importing. If you already imported one of those files, delete the duplicate items, then export again and import the new file.",
+      "tickets": [
+        "SHELF-205"
+      ]
+    },
+    {
+      "title": "Correct times in scheduled report emails",
+      "description": "Scheduled report emails now show times in your account's time zone instead of UTC.",
+      "tickets": [
+        "SHELF-198"
+      ]
+    },
+    {
+      "title": "Barcode scanner uses the rear camera",
+      "description": "On some Android phones, the barcode scanner opened the front camera. It now chooses the rear camera.",
+      "tickets": [
+        "SHELF-206"
+      ]
+    }
+  ],
+  "known_issues": []
+}

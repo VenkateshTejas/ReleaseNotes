@@ -1,0 +1,46 @@
+{
+  "summary": "You can now edit up to 500 items at once from the inventory list and get a daily email when items run low. Search is much faster on large catalogues. This release also fixes problems with SKUs in CSV exports and with the barcode scanner on some Android phones.",
+  "new_features": [
+    {
+      "title": "Edit many items at once",
+      "description": "Select up to 500 items in the inventory list and change their location, supplier or reorder level together. You see a summary of the changes before you save, and you can undo them for 10 minutes afterwards.",
+      "tickets": [
+        "SHELF-201"
+      ]
+    },
+    {
+      "title": "Low-stock email alerts",
+      "description": "Get one email a day, at 08:00 in your account's time zone, listing every item that is below its reorder level. Alerts are off by default, and you can turn them on in Settings > Notifications. Every email has a one-click unsubscribe link.",
+      "tickets": [
+        "SHELF-202",
+        "SHELF-203"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Faster search on large catalogues",
+      "description": "Searching a catalogue of more than 50,000 items used to take about 6 seconds. In our test on a catalogue of 80,000 items, it now takes less than a second.",
+      "tickets": [
+        "SHELF-204"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "CSV exports keep leading zeros in SKUs",
+      "description": "A SKU such as 00417 was exported as 417, which created duplicate items when you imported the file again. Exports now keep the full SKU. Files you exported before this release still have the problem, so export them again before importing.",
+      "tickets": [
+        "SHELF-205"
+      ]
+    },
+    {
+      "title": "Barcode scanner uses the rear camera",
+      "description": "On some Android phones, the barcode scanner opened the front camera. It now chooses the rear camera first.",
+      "tickets": [
+        "SHELF-206"
+      ]
+    }
+  ],
+  "known_issues": []
+}

@@ -1,0 +1,121 @@
+{
+  "summary": "Fernway Booking 3.2.0 lets clients reschedule their own appointments from the confirmation email. It also adds two-way sync with Google Calendar and Outlook, a waiting list for fully booked days, and CSV export of appointments for managers. The release fixes double booking, reminder emails sent at the wrong time after clock changes, rejected international phone numbers and missing prices on the day sheet, and moves reminders to the shared job queue.",
+  "new_features": [
+    {
+      "title": "Clients can reschedule their own appointments online",
+      "description": "The confirmation email now has a Change appointment link. It shows the free times for the same service and staff member, and the client gets a new confirmation after choosing one. Businesses set the latest time a client can move an appointment in a new field under Settings > Booking rules. The default is 24 hours before the appointment starts, and after that the link asks the client to call. Group bookings can't be rescheduled online in this release.",
+      "tickets": [
+        "BOOK-1",
+        "BOOK-19",
+        "BOOK-4"
+      ]
+    },
+    {
+      "title": "Staff are emailed when a client moves an appointment",
+      "description": "When a client reschedules, the staff member gets an email with the old time and the new time. Staff can turn these emails off in their profile.",
+      "tickets": [
+        "BOOK-28"
+      ]
+    },
+    {
+      "title": "Two-way calendar sync with Google Calendar and Outlook",
+      "description": "Appointments already copied to Google Calendar and Outlook. Now an event added in the outside calendar also blocks that time in Booking, and deleting it frees the slot again at the next sync. Changes arrive within five minutes. Staff connect their calendar in Profile > Calendars, which now also shows the last sync time and any sync error.",
+      "tickets": [
+        "BOOK-12",
+        "BOOK-49",
+        "BOOK-50"
+      ]
+    },
+    {
+      "title": "Waiting list for fully booked days",
+      "description": "Clients can join a waiting list when a day is full. If a slot opens, the first person on the list gets an email and has two hours to take it.",
+      "tickets": [
+        "BOOK-16"
+      ]
+    },
+    {
+      "title": "Export appointments to CSV",
+      "description": "Reports > Appointments has a new Export button that saves the filtered list as a CSV file, up to 10,000 rows. Only managers can see the button.",
+      "tickets": [
+        "BOOK-8"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Faster week view for large teams",
+      "description": "For teams with 40 or more staff, the week view used to take about 6 seconds to open. It now opens in under 1 second.",
+      "tickets": [
+        "BOOK-39"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "Double booking when two clients chose the same slot",
+      "description": "If two clients confirmed the same slot within about a second of each other, both bookings were accepted. Now the second client is asked to choose another time. To test, have two clients confirm the same slot at the same moment: only one booking should be created.",
+      "tickets": [
+        "BOOK-32"
+      ]
+    },
+    {
+      "title": "Reminder emails sent an hour early after the clocks change",
+      "description": "Reminders for appointments after a daylight saving change used the old time offset. This affected clients in the US and Europe for up to a week after each change. Reminders now use the correct offset.",
+      "tickets": [
+        "BOOK-9"
+      ]
+    },
+    {
+      "title": "Phone numbers with a country code were rejected",
+      "description": "The booking form refused phone numbers starting with +. It now accepts them and stores the country code.",
+      "tickets": [
+        "BOOK-26"
+      ]
+    },
+    {
+      "title": "Price missing from the printed day sheet",
+      "description": "The price column on the printed day sheet was blank for services with more than one price. Prices for these services now appear.",
+      "tickets": [
+        "BOOK-13"
+      ]
+    }
+  ],
+  "known_issues": [],
+  "technical_changes": [
+    {
+      "title": "Reminder jobs moved to the shared job queue",
+      "description": "Reminder jobs now run on the shared job queue. This is controlled by the feature flag reminders_new_queue, which is turned on after deployment. To roll back, turn the flag off. No data changes are needed.",
+      "tickets": [
+        "BOOK-44"
+      ]
+    },
+    {
+      "title": "Email provider keys replaced",
+      "description": "The new email provider keys are in the secrets store. The old keys stop working on January 31.",
+      "tickets": [
+        "BOOK-48"
+      ]
+    }
+  ],
+  "support_notes": [
+    "Online rescheduling: clients use the Change appointment link in their confirmation email. According to the design page, they don't need an account. They can only choose free times for the same service and staff member.",
+    "If a client says the rescheduling link doesn't work, first check the time limit in Settings > Booking rules. After the limit (24 hours before the appointment by default), the link asks the client to call instead.",
+    "According to the design page, a client can move the same appointment up to three times online.",
+    "Group bookings can't be rescheduled online in this release. Those clients still need to call.",
+    "Rescheduling history isn't shown on appointments in this release.",
+    "Staff who don't want an email each time a client reschedules can turn it off in their profile.",
+    "Calendar sync: staff connect Google Calendar or Outlook in Profile > Calendars. Events added there block time in Booking within about five minutes, and deleted events free the time at the next sync. If sync seems stuck, check the last sync time and error shown in Profile > Calendars.",
+    "Waiting list: when a slot opens, only the first client on the list is emailed, and they have two hours to take it.",
+    "The Export button in Reports > Appointments is only visible to managers and exports up to 10,000 rows of the filtered list. Customers with more rows should narrow their filters.",
+    "Clients who were turned away for double booking or had a phone number starting with + rejected can now book. Clients who saw reminders arrive an hour early after a clock change should get them at the right time from now on.",
+    "Prices for services with more than one price now appear on the printed day sheet.",
+    "Large teams (40 or more staff) should see the week view open much faster."
+  ],
+  "deployment_notes": [
+    "Deploy the release with the feature flag reminders_new_queue turned off.",
+    "Turn reminders_new_queue on for our own account and wait for one reminder to arrive.",
+    "Then turn the flag on for all accounts and watch the failed jobs chart for one hour (platform team owns this).",
+    "Rollback for the reminder queue: turn reminders_new_queue off. No data changes are needed. Reminders already in the new queue will still be sent.",
+    "Make sure the new email provider keys from the secrets store are in use before January 31, when the old keys stop working."
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "issues": [
+    {
+      "key": "SHELF-201",
+      "fields": {
+        "summary": "Bulk edit items from the inventory list",
+        "issuetype": {
+          "name": "Story"
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done"
+          }
+        },
+        "priority": {
+          "name": "High"
+        },
+        "labels": [],
+        "components": [
+          {
+            "name": "Inventory"
+          }
+        ],
+        "fixVersions": [
+          {
+            "name": "2.4.0"
+          }
+        ],
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "As a stock manager I want to change many items at once so I don't have to open each one."
+                }
+              ]
+            },
+            {
+              "type": "bulletList",
+              "content": [
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Select up to 500 items"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Change location, supplier or reorder level"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Show a summary before saving"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Undo for 10 minutes after saving"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "SHELF-202",
+      "fields": {
+        "summary": "Low-stock email alerts",
+        "issuetype": {
+          "name": "Story"
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done"
+          }
+        },
+        "priority": {
+          "name": "High"
+        },
+        "labels": [],
+        "components": [
+          {
+            "name": "Notifications"
+          }
+        ],
+        "fixVersions": [
+          {
+            "name": "2.4.0"
+          }
+        ],
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Send a daily email when an item falls below its reorder level. Off by default. Users turn it on in Settings > Notifications. Runs behind the flag low_stock_email. Design: "
+                },
+                {
+                  "type": "text",
+                  "text": "Low-stock alerts spec",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://fernway.example/wiki/spaces/PROD/pages/90102/Low-stock+alerts+spec"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "SHELF-203",
+      "fields": {
+        "summary": "Add unsubscribe link and send log for low-stock emails",
+        "issuetype": {
+          "name": "Sub-task",
+          "subtask": true
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "labels": [],
+        "components": [
+          {
+            "name": "Notifications"
+          }
+        ],
+        "fixVersions": [],
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Every alert email needs a one-click unsubscribe link. Log each send in alert_send_log for support."
+                }
+              ]
+            }
+          ]
+        },
+        "parent": {
+          "key": "SHELF-202"
+        }
+      }
+    },
+    {
+      "key": "SHELF-204",
+      "fields": {
+        "summary": "Speed up item search on large catalogues",
+        "issuetype": {
+          "name": "Improvement"
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "labels": [],
+        "components": [
+          {
+            "name": "Search"
+          }
+        ],
+        "fixVersions": [
+          {
+            "name": "2.4.0"
+          }
+        ],
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Search on catalogues above 50k items took about 6 seconds. Added a trigram index on items.name and items.sku. Measured under 1 second on the 80k-item test catalogue."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "SHELF-205",
+      "fields": {
+        "summary": "CSV export drops leading zeros from SKUs",
+        "issuetype": {
+          "name": "Bug"
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done"
+          }
+        },
+        "priority": {
+          "name": "High"
+        },
+        "labels": [],
+        "components": [
+          {
+            "name": "Import/Export"
+          }
+        ],
+        "fixVersions": [
+          {
+            "name": "2.4.0"
+          }
+        ],
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "SKU 00417 is exported as 417, so re-importing the file creates duplicate items. SKUs are now quoted as text in the export. Files exported before this release still have the problem."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "SHELF-206",
+      "fields": {
+        "summary": "Barcode scanner opens the wrong camera on some Android phones",
+        "issuetype": {
+          "name": "Bug"
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "labels": [],
+        "components": [
+          {
+            "name": "Mobile"
+          }
+        ],
+        "fixVersions": [
+          {
+            "name": "2.4.0"
+          }
+        ],
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Scanner picked the front camera on phones that list it first. Now prefers the rear camera."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "SHELF-207",
+      "fields": {
+        "summary": "Move session storage from Postgres to Redis",
+        "issuetype": {
+          "name": "Task"
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "labels": [
+          "internal-only"
+        ],
+        "components": [
+          {
+            "name": "Platform"
+          }
+        ],
+        "fixVersions": [
+          {
+            "name": "2.4.0"
+          }
+        ],
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Moves sessions to the redis-sessions cluster. All users are signed out once when this deploys. Runbook: "
+                },
+                {
+                  "type": "text",
+                  "text": "Session migration runbook",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://fernway.example/wiki/spaces/OPS/pages/90103/Session+migration+runbook"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "text": "."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "SHELF-208",
+      "fields": {
+        "summary": "Supplier price history chart",
+        "issuetype": {
+          "name": "Story"
+        },
+        "status": {
+          "name": "In Progress",
+          "statusCategory": {
+            "key": "indeterminate"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "labels": [],
+        "components": [
+          {
+            "name": "Inventory"
+          }
+        ],
+        "fixVersions": [
+          {
+            "name": "2.4.0"
+          }
+        ],
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Show price changes per supplier over time on the item page."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "SHELF-198",
+      "fields": {
+        "summary": "Time zone wrong in scheduled report emails",
+        "issuetype": {
+          "name": "Bug"
+        },
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "key": "done"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "labels": [],
+        "components": [
+          {
+            "name": "Reports"
+          }
+        ],
+        "fixVersions": [],
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Reports showed times in UTC instead of the account's time zone. Fixed as a hotfix on the 2.3 branch and merged into 2.4."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "remote_links": {
+    "SHELF-201": [
+      {
+        "id": 1,
+        "globalId": "appId=demo&pageId=90101",
+        "application": {
+          "type": "com.atlassian.confluence",
+          "name": "Confluence"
+        },
+        "relationship": "Wiki Page",
+        "object": {
+          "url": "https://fernway.example/wiki/pages/viewpage.action?pageId=90101",
+          "title": "Bulk edit: product brief"
+        }
+      }
+    ],
+    "SHELF-206": [
+      {
+        "id": 2,
+        "object": {
+          "url": "https://android.example/issue/12",
+          "title": "Camera order bug report"
+        }
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "90101",
+      "status": "current",
+      "title": "Bulk edit: product brief",
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<h2>Problem</h2><p>Stock managers move whole shelves between locations and edit items one by one. In interviews this took up to an hour a week.</p><h2>What we're building</h2><ul><li>Checkboxes in the inventory list, up to 500 items</li><li>Edit location, supplier and reorder level</li><li>A summary to confirm before saving</li><li>Undo for 10 minutes</li></ul><h2>Later</h2><p>Bulk edit in the mobile app is planned for a later release.</p>"
+        }
+      },
+      "_links": {
+        "webui": "/spaces/PROD/pages/90101",
+        "editui": "/pages/resumedraft.action?draftId=90101",
+        "base": "https://fernway.example/wiki"
+      }
+    },
+    {
+      "id": "90102",
+      "status": "current",
+      "title": "Low-stock alerts spec",
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<h2>Behaviour</h2><ul><li>One email a day at 08:00 in the account's time zone, listing every item below its reorder level</li><li>Off by default, turned on per user in Settings &gt; Notifications</li><li>Items without a reorder level are ignored</li></ul><h2>Rollout</h2><p>Enable the flag <code>low_stock_email</code> for all accounts after deploy. Turn the flag off to stop all alert emails.</p>"
+        }
+      },
+      "_links": {
+        "webui": "/spaces/PROD/pages/90102",
+        "editui": "/pages/resumedraft.action?draftId=90102",
+        "base": "https://fernway.example/wiki"
+      }
+    },
+    {
+      "id": "90103",
+      "status": "current",
+      "title": "Session migration runbook",
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<h2>Steps</h2><ol><li>Check that redis-sessions is healthy</li><li>Deploy with SESSION_STORE=redis</li><li>Everyone is signed out once</li></ol><h2>Rollback</h2><p>Set SESSION_STORE=postgres and redeploy. Everyone is signed out again.</p>"
+        }
+      },
+      "_links": {
+        "webui": "/spaces/OPS/pages/90103",
+        "editui": "/pages/resumedraft.action?draftId=90103",
+        "base": "https://fernway.example/wiki"
+      }
+    },
+    {
+      "id": "90104",
+      "status": "current",
+      "title": "Support FAQ: exports",
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<p>If a customer re-imported a file with missing leading zeros, delete the duplicate items, export again on 2.4.0 and import the new file.</p>"
+        }
+      },
+      "_links": {
+        "webui": "/spaces/SUP/pages/90104",
+        "editui": "/pages/resumedraft.action?draftId=90104",
+        "base": "https://fernway.example/wiki"
+      }
+    }
+  ]
+}

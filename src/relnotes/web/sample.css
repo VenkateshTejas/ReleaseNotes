@@ -1,0 +1,51 @@
+/* The stand-in Jira and Confluence. Plainer than the app, so they read as somewhere else. */
+:root { --ink: #19222d; --muted: #566372; --line: #d5dce2; --desk: #f3f5f7; --link: #1a5fb4; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+a { color: var(--link); text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid #1d6fd1; outline-offset: 2px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: .75rem 1.5rem; border-bottom: 1px solid var(--line); background: var(--desk); }
+header p { margin: 0; color: var(--muted); font-size: .875rem; }
+header strong { margin-right: .5rem; color: var(--ink); font-size: 1rem; }
+main { max-width: 72rem; margin: 0 auto; padding: 1.5rem; }
+h1 { margin: 1rem 0 .75rem; font-size: 1.625rem; line-height: 1.25; }
+h2 { margin: 2rem 0 .5rem; font-size: 1.1875rem; }
+
+nav { display: flex; flex-wrap: wrap; gap: .375rem; }
+nav a { padding: .25rem .625rem; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font-size: .875rem; font-weight: 500; text-decoration: none; }
+nav a:hover { background: var(--desk); }
+nav a[aria-current] { border-color: var(--ink); background: var(--ink); color: #fff; }
+header nav a { background: #fff; }
+
+.scroll { margin-top: 1.25rem; overflow-x: auto; }
+table { border-collapse: collapse; font-size: .875rem; }
+th, td { padding: .625rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { font-weight: 600; }
+.tickets { width: 100%; min-width: 46rem; }
+.tickets thead th { color: var(--muted); }
+.tickets td strong, .tickets td strong + span, .tickets .muted { display: block; }
+.tickets td strong { font-weight: 600; }
+.tickets .muted { color: var(--muted); }
+.key { font: 600 .8125rem/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: nowrap; }
+tr:target { background: #fff6d6; scroll-margin-top: 1rem; }
+.state { padding: .0625rem .4375rem; border-radius: 4px; background: #e8ecf0; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.state.done { background: #dff1e9; color: #0a6f50; }
+.state.indeterminate { background: #dfeafa; color: #174f94; }
+
+article { max-width: 46rem; }
+article h3 { margin: 1.25rem 0 0; font-size: 1rem; }
+article h3 + p { margin-top: .25rem; }
+article li { margin-bottom: .375rem; }
+.draft { max-width: 46rem; padding: .5rem .75rem; border-radius: 6px; background: #ffefd9; color: #8f3d00; font-size: .875rem; font-weight: 500; }
+
+@media (max-width: 48rem) { /* one block per ticket instead of a wide table */
+  .tickets { display: block; min-width: 0; }
+  .tickets thead { position: absolute; clip-path: inset(50%); }
+  .tickets tbody { display: block; border-top: 1px solid var(--line); }
+  .tickets tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .75rem; padding: .75rem .25rem; border-bottom: 1px solid var(--line); }
+  .tickets td { padding: 0; border: 0; }
+  .tickets td:nth-child(2) { order: 1; flex-basis: 100%; }
+  .tickets td:empty { display: none; }
+}

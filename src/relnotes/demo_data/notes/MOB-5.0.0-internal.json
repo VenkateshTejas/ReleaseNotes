@@ -1,0 +1,65 @@
+{
+  "summary": "Fernway Mobile 5.0.0 lets staff take card payments in the app with the small card reader and call or text a client from an appointment. It also makes the app download smaller and fixes three bugs: users signed out after every update, client search missing accented names, and extra space under the keyboard on phones with a notch.",
+  "new_features": [
+    {
+      "title": "Take a payment in the app",
+      "description": "Users can now take a payment directly in the mobile app. This works with the small card reader.",
+      "tickets": [
+        "MOB-20"
+      ]
+    },
+    {
+      "title": "Call or text a client from an appointment",
+      "description": "Users can tap a client's phone number on an appointment to call or text them.",
+      "tickets": [
+        "MOB-9"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Smaller app download",
+      "description": "The app download is now 61 MB, down from 92 MB.",
+      "tickets": [
+        "MOB-41"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "Users no longer signed out after every update",
+      "description": "Before this fix, users were signed out each time the app updated and had to enter their password again. They should now stay signed in across updates.",
+      "tickets": [
+        "MOB-44"
+      ]
+    },
+    {
+      "title": "Search now finds names with accents",
+      "description": "Client search used to miss names with accents. Now a search for Zoe also finds the accented spelling of the name.",
+      "tickets": [
+        "MOB-38"
+      ]
+    },
+    {
+      "title": "Extra space under the keyboard removed",
+      "description": "Fixed extra blank space that showed under the on-screen keyboard. This only happened on phones with a notch, so testers should check it on notched devices.",
+      "tickets": [
+        "MOB-17"
+      ]
+    }
+  ],
+  "known_issues": [],
+  "technical_changes": [],
+  "support_notes": [
+    "In-app payments work with the small card reader. The tickets don't say whether other readers are supported, so check with product before promising more.",
+    "Users can now call or text a client by tapping the phone number on an appointment.",
+    "Users should no longer have to enter their password again after each app update.",
+    "Searching a name without accents, such as Zoe, now also finds the accented spelling. Customers who couldn't find such clients before should search again.",
+    "The extra space under the keyboard on phones with a notch is fixed.",
+    "The app download is smaller: 61 MB, down from 92 MB."
+  ],
+  "deployment_notes": [
+    "The tickets don't document any migrations, feature flags, configuration changes, deployment order or rollback steps for this release.",
+    "QA should check card payments with the small card reader, sign-in after updating from the previous version, accented-name search, and keyboard layout on phones with a notch."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "summary": "Fernway Mobile 5.1.0 adds offline mode, so users can see their upcoming appointments and write notes without a connection. It also adds fingerprint and face sign-in, dark mode and per-type notification settings. The app starts faster, and fixes cover large photo attachments, the calendar on older Android phones and long client lists. This version needs iOS 17 or later, and Android builds are now signed with a new certificate.",
+  "new_features": [
+    {
+      "title": "Offline mode",
+      "description": "The app keeps working without a connection. Each time it connects, it saves today's appointments and the next two days, so users can see appointments and client details offline. Notes written offline stay on the phone and are sent when it reconnects. If someone else edited the same note, both versions are kept. While the app is offline, a grey bar at the top shows when it last connected. This was requested by mobile hairdressers and home-visit nurses.",
+      "tickets": [
+        "MOB-1",
+        "MOB-26",
+        "MOB-37",
+        "MOB-24"
+      ]
+    },
+    {
+      "title": "Sign in with fingerprint or face",
+      "description": "Users can sign in with a fingerprint or their face after turning it on in Profile > Security. The PIN still works. After five failed fingerprint or face attempts, the app asks for the PIN.",
+      "tickets": [
+        "MOB-23",
+        "MOB-49"
+      ]
+    },
+    {
+      "title": "Dark mode",
+      "description": "The app can show a dark theme. It follows the phone's setting by default, or users can set it in Profile > Display.",
+      "tickets": [
+        "MOB-29"
+      ]
+    },
+    {
+      "title": "Choose which notifications you get",
+      "description": "Users can turn notifications for new bookings, changes, cancellations and payments on or off separately. All four are on by default.",
+      "tickets": [
+        "MOB-15"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Faster app start",
+      "description": "On a mid-range phone, start time went from 4 seconds to 1.5 seconds.",
+      "tickets": [
+        "MOB-45"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "App no longer closes when attaching a large photo",
+      "description": "Photos over about 12 MB used too much memory and made the app close. The app now makes them smaller before upload, so uploaded photos may be smaller than the originals.",
+      "tickets": [
+        "MOB-18"
+      ]
+    },
+    {
+      "title": "Calendar opens on the correct week on older Android phones",
+      "description": "The calendar opened on the wrong week on Android 11 and 12 when the week was set to start on Sunday. This is fixed.",
+      "tickets": [
+        "MOB-21"
+      ]
+    },
+    {
+      "title": "Scrolling works in long client lists",
+      "description": "Client lists froze after about 500 clients. They now scroll normally.",
+      "tickets": [
+        "MOB-31"
+      ]
+    }
+  ],
+  "known_issues": [
+    {
+      "title": "Some actions still need a connection",
+      "description": "In offline mode, users cannot create or move appointments or take payments. Only today and the next two days are saved on the phone, as of the last time it connected.",
+      "tickets": [
+        "MOB-1"
+      ]
+    }
+  ],
+  "technical_changes": [
+    {
+      "title": "iOS 17 or later required",
+      "description": "Support for iOS 16 ends with this version. Users on iOS 16 keep version 5.0 but won't get further updates.",
+      "tickets": [
+        "MOB-11"
+      ]
+    },
+    {
+      "title": "Android builds signed with a new certificate",
+      "description": "Android builds are now signed with a new certificate because the old one ends on February 28, 2027. Both build machines need the new certificate file before the release build. This change is internal only.",
+      "tickets": [
+        "MOB-12"
+      ]
+    },
+    {
+      "title": "Old analytics library removed",
+      "description": "The old analytics library has been removed, and events now go through the shared tracker. The analytics dashboard should be checked for a day after release to confirm events are coming in. This change is internal only.",
+      "tickets": [
+        "MOB-16"
+      ]
+    }
+  ],
+  "support_notes": [
+    "iOS 16 users cannot install 5.1.0. They stay on version 5.0 with no further updates and need to upgrade to iOS 17 or later to get this release.",
+    "Offline mode: appointments and client details for today and the next two days are available offline, as of the last time the app connected. Users cannot create or move appointments or take payments while offline.",
+    "Notes written offline are sent when the phone reconnects. If someone else edited the same note, both versions are kept, so users may see two versions of a note. This is expected.",
+    "The grey bar at the top of the screen means the app is offline. It shows when the app last connected.",
+    "Fingerprint and face sign-in is turned on in Profile > Security. The PIN still works, and after five failed fingerprint or face attempts the app asks for the PIN.",
+    "Dark mode follows the phone's setting by default and can be changed in Profile > Display.",
+    "Notifications for new bookings, changes, cancellations and payments are all on by default. Each can be turned off separately in the app.",
+    "Large photos (over about 12 MB) no longer make the app close. They are made smaller before upload.",
+    "The calendar opening on the wrong week (Android 11 and 12 with a Sunday week start) and client lists freezing after about 500 clients are both fixed."
+  ],
+  "deployment_notes": [
+    "Android signing (mobile team): before the release build, copy the new certificate file to both build machines. Then build the app, check its signature, and upload it to the internal test track before any wider release.",
+    "The old Android certificate ends on February 28, 2027. After that date, there is no way to roll back to builds signed with the old certificate.",
+    "iOS: set the minimum supported version to iOS 17. iOS 16 devices will stay on 5.0.",
+    "Analytics: events now go through the shared tracker instead of the old library. Watch the analytics dashboard for a day after release to confirm events arrive as expected."
+  ]
+}

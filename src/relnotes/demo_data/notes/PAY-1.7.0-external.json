@@ -1,0 +1,52 @@
+{
+  "summary": "Fernway Payments 1.7.0 lets you email clients a payment link so they can pay from home, and lets clients add a tip at checkout. This release also puts reference numbers on invoices, renames Transactions to Payments, and fixes duplicate receipts and discounts that were applied twice.",
+  "new_features": [
+    {
+      "title": "Payment links",
+      "description": "You can now email a client a link so they can pay from home.",
+      "tickets": [
+        "PAY-12"
+      ]
+    },
+    {
+      "title": "Tips at checkout",
+      "description": "Clients can now add a tip at checkout. They can pick one of three suggested amounts or enter their own.",
+      "tickets": [
+        "PAY-24"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Reference numbers on invoices",
+      "description": "Invoices now show a reference number in the top right corner.",
+      "tickets": [
+        "PAY-35"
+      ]
+    },
+    {
+      "title": "Transactions is now called Payments",
+      "description": "The Transactions section has been renamed to Payments, which is what most customers already call it.",
+      "tickets": [
+        "PAY-44"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "Duplicate receipts after refreshing the page",
+      "description": "Refreshing the page could send two receipts for the same payment. Now only one receipt is sent per payment.",
+      "tickets": [
+        "PAY-9"
+      ]
+    },
+    {
+      "title": "Discount applied twice on edited invoices",
+      "description": "Editing an invoice no longer adds its discount a second time.",
+      "tickets": [
+        "PAY-18"
+      ]
+    }
+  ],
+  "known_issues": []
+}

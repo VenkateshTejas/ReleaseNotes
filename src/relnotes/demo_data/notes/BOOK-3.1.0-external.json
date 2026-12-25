@@ -1,0 +1,52 @@
+{
+  "summary": "Fernway Booking 3.1.0 lets staff book a series of repeat appointments in one step, give each service its own colour in the calendar, and print a single appointment. The booking page also loads faster. This release fixes a bug that let clients book on days marked as closed, and another that showed the wrong month name in Spanish emails.",
+  "new_features": [
+    {
+      "title": "Repeat appointments",
+      "description": "Staff can now book a weekly or monthly series of appointments in one step instead of booking each one separately.",
+      "tickets": [
+        "BOOK-11"
+      ]
+    },
+    {
+      "title": "Colour-coded services in the calendar",
+      "description": "You can give each service its own colour, so it's easier to see what is booked at a glance in the calendar.",
+      "tickets": [
+        "BOOK-14"
+      ]
+    },
+    {
+      "title": "Print a single appointment",
+      "description": "The appointment panel now has a Print button for printing just that appointment.",
+      "tickets": [
+        "BOOK-47"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Faster booking page",
+      "description": "Images on the booking page are now compressed, which cuts the page size in half so it loads more quickly for your clients.",
+      "tickets": [
+        "BOOK-35"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "Holiday hours now respected on the booking page",
+      "description": "Clients could book appointments on days marked as closed. The booking page now follows your holiday hours.",
+      "tickets": [
+        "BOOK-38"
+      ]
+    },
+    {
+      "title": "Correct month names in Spanish emails",
+      "description": "Spanish emails sometimes showed the wrong month name, for example May instead of March. Month names now appear correctly.",
+      "tickets": [
+        "BOOK-41"
+      ]
+    }
+  ],
+  "known_issues": []
+}

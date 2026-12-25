@@ -1,0 +1,77 @@
+{
+  "summary": "Fernway Payments 1.8.0 lets you refund part of a payment, take deposits when clients book, and let clients save a card for next time. Invoices can now be sent in the client's language, and the payments list loads much faster on large accounts. This release also fixes invoice rounding, payment links that expired too early, and late-evening payments showing on the wrong day in the payout report.",
+  "new_features": [
+    {
+      "title": "Partial refunds",
+      "description": "You can now refund part of a payment instead of refunding it all and charging again. Open a payment, choose Refund and enter any amount up to what is left. You can refund a payment in several parts, and the client's receipt lists each refund with its date and the amount left. Card refunds take 5 to 10 days to reach the client. Cash payments can be marked as refunded, but no money moves. Payments older than 180 days can't be refunded to a card.",
+      "tickets": [
+        "PAY-1",
+        "PAY-27",
+        "PAY-6"
+      ]
+    },
+    {
+      "title": "Manager approval for large refunds",
+      "description": "You can require a manager's approval for refunds above an amount you choose. Set the limit in Settings > Refunds. This is off by default.",
+      "tickets": [
+        "PAY-48"
+      ]
+    },
+    {
+      "title": "Deposits at booking",
+      "description": "Take a deposit when a client books, set as a fixed amount or a percentage for each service. The deposit comes off the final bill, and it is refunded automatically if the client cancels in time.",
+      "tickets": [
+        "PAY-5"
+      ]
+    },
+    {
+      "title": "Saved cards",
+      "description": "Clients can save a card when they pay and use it again later, both through payment links and at the desk. Clients have to tick the box themselves to save a card, and we record the date they agreed. Clients can remove a saved card using the link at the bottom of every receipt.",
+      "tickets": [
+        "PAY-33",
+        "PAY-50",
+        "PAY-49"
+      ]
+    },
+    {
+      "title": "Invoices in the client's language",
+      "description": "Choose a language on the client's profile, and their invoices will be sent in that language. English, Spanish, French and German are available.",
+      "tickets": [
+        "PAY-25"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Faster payments list",
+      "description": "The payments list loads much faster on large accounts. Accounts with more than 50,000 payments used to wait about 8 seconds. Now it takes about 1 second.",
+      "tickets": [
+        "PAY-28"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "Invoice totals off by a cent with two tax rates",
+      "description": "Invoices with two tax rates could have a total that was off by a cent because each line was rounded before being added up. Now only the total is rounded. Invoices created before this release are not changed.",
+      "tickets": [
+        "PAY-17"
+      ]
+    },
+    {
+      "title": "Payment links expiring too early",
+      "description": "Payment links stopped working after 24 hours. They now stay valid for the full 7 days.",
+      "tickets": [
+        "PAY-19"
+      ]
+    },
+    {
+      "title": "Late payments on the wrong day in the payout report",
+      "description": "Payments made after 11 pm could show up on the wrong day in the payout report. The report now uses your business's time zone.",
+      "tickets": [
+        "PAY-41"
+      ]
+    }
+  ],
+  "known_issues": []
+}

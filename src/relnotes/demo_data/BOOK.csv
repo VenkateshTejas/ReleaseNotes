@@ -1,0 +1,51 @@
+Issue ID,Issue Key,Issue Type,Summary,Description,Priority,Status,Fix Version,Labels,Parent
+1,BOOK-1,Epic,Online rescheduling for clients,Clients can move their own appointment without calling the front desk. About a third of support calls are about moving appointments.,High,Done,3.2.0,,
+2,BOOK-2,Epic,Bookings for more than one location,"One account can manage several branches, each with its own hours.",Medium,To Do,,,
+3,BOOK-3,Task,Update the booking page icons,Replace the old icon set.,Low,In Progress,3.3.0,,
+4,BOOK-4,Story,Set how late a client can reschedule,Settings > Booking rules has a new field for the latest time a client can move an appointment. The default is 24 hours before it starts. After that the link asks them to call.,Medium,Done,3.2.0,,1
+5,BOOK-5,Story,Add a note for the client to the confirmation email,"For example, parking details or what to bring.",Low,To Do,3.3.0,,
+6,BOOK-6,Bug,Logo is blurry on high-resolution screens,Use the vector file instead.,Low,To Do,,,
+7,BOOK-7,Task,Tidy up unused settings,Remove four settings that no longer do anything.,Low,Done,,,
+8,BOOK-8,Story,Export appointments to a spreadsheet,"Reports > Appointments has an Export button. It saves a CSV of the filtered list, up to 10,000 rows. Only managers can see it.",Medium,Done,3.2.0,,
+9,BOOK-9,Bug,Reminder emails sent an hour early after the clocks change,Reminders for appointments after a clock change used the old offset. Affected clients in the US and Europe for up to a week each time.,High,Done,3.2.0,,
+10,BOOK-10,Bug,Typo on the sign-in page,Pasword was missing an s.,Low,Done,,,
+11,BOOK-11,Story,Repeat appointments,Staff can book a weekly or monthly series in one step.,High,Done,3.1.0,,
+12,BOOK-12,Story,Two-way calendar sync,Appointments already copy to Google Calendar and Outlook. Now an event added in the outside calendar also blocks that time in Booking. Changes arrive within five minutes. Staff connect their calendar in Profile > Calendars.,High,Done,3.2.0,,
+13,BOOK-13,Bug,Price missing from the printed day sheet,The price column was blank for services with more than one price.,Low,Done,3.2.0,,
+14,BOOK-14,Story,Colour code services in the calendar,Each service can have its own colour.,Medium,Done,3.1.0,,
+15,BOOK-15,Story,Show the rescheduling history on an appointment,"List every earlier time, who changed it and when.",Low,To Do,,,1
+16,BOOK-16,Story,Waiting list for fully booked days,"Clients can join a waiting list when a day is full. If a slot opens, the first person on the list gets an email and has two hours to take it.",Medium,Done,3.2.0,,
+17,BOOK-17,Story,Let clients reschedule a group booking,Everyone in the group has to move together. Needs a design first.,Low,To Do,3.3.0,,1
+18,BOOK-18,Task,Delete old test accounts,About 300 accounts on the staging site.,Low,To Do,,internal-only,
+19,BOOK-19,Story,Let clients move their own appointment from the confirmation email,The confirmation email has a Change appointment link. It shows the free times for the same service and staff member. The client gets a new confirmation after choosing one.,High,Done,3.2.0,,1
+20,BOOK-20,Task,Upgrade the database to the next version,Planned for the next maintenance window.,Medium,In Progress,,internal-only,
+21,BOOK-21,Bug,Search misses clients with a middle name,Searching first and last name returns nothing.,Medium,To Do,,,
+22,BOOK-22,Story,Block a client from booking online,For repeated no-shows.,Medium,To Do,,,
+23,BOOK-23,Story,Birthday emails,Send a message on the client's birthday.,Low,To Do,,,
+24,BOOK-24,Story,Keyboard shortcuts for the calendar,"N for a new appointment, T for today.",Low,To Do,,,
+25,BOOK-25,Story,Show staff photos on the booking page,Clients can see who they are booking with. Waiting on image resizing.,Low,In Progress,3.2.0,,
+26,BOOK-26,Bug,Phone numbers with a country code are rejected,The booking form refused numbers that start with +. It now accepts them and stores the country code.,Medium,Done,3.2.0,,
+27,BOOK-27,Task,Review how long we keep old appointments,Legal suggested three years.,Medium,To Do,,,
+28,BOOK-28,Story,Tell staff when a client moves an appointment,The staff member gets an email with the old time and the new time. They can turn it off in their profile.,Medium,Done,,,1
+29,BOOK-29,Bug,Long service names overlap on phones,Names over 40 characters run into the price.,Medium,To Do,3.3.0,,
+30,BOOK-30,Bug,Calendar doesn't refresh after a cancellation,The slot stays grey until the page is reloaded.,High,In Progress,,,
+31,BOOK-31,Story,Rooms and equipment,Stop two bookings from using the same room.,Medium,In Progress,,,
+32,BOOK-32,Bug,Double booking when two clients pick the same slot,"If two clients confirmed within about a second, both bookings were accepted. The second client is now asked to choose another time.",Highest,Done,3.2.0,,
+33,BOOK-33,Story,Show the weather on the day view,Asked for by two outdoor venues.,Low,To Do,,,
+34,BOOK-34,Task,Write help pages for booking rules,Cover the cancellation and rescheduling limits.,Low,To Do,,,
+35,BOOK-35,Task,Compress images on the booking page,Cuts the page size in half.,Medium,Done,3.1.0,,
+36,BOOK-36,Story,Set opening hours for each location,Each branch has its own weekly hours and holidays.,Medium,To Do,,,2
+37,BOOK-37,Bug,Tooltip hides the first row of the day view,Happens at 125 percent zoom.,Low,To Do,,,
+38,BOOK-38,Bug,Holiday hours ignored on the booking page,Clients could book on days marked closed.,High,Done,3.1.0,,
+39,BOOK-39,Task,Speed up the week view for large teams,With 40 or more staff the week view took about 6 seconds to open. It now takes under 1 second.,Medium,Done,3.2.0,,
+40,BOOK-40,Bug,Emails to some work addresses go to spam,Reported by four customers.,Medium,To Do,,,
+41,BOOK-41,Bug,Wrong month name in Spanish emails,March was shown as May.,Low,Done,3.1.0,,
+42,BOOK-42,Story,Let clients add a photo to a booking,Useful for hair colour and repair quotes.,Medium,To Do,,,
+43,BOOK-43,Story,Text message reminders,Send a reminder by text as well as email. Needs a provider.,Medium,In Progress,3.3.0,,
+44,BOOK-44,Task,Move reminder jobs to the new queue,"Reminders now run on the shared job queue. Turn on the flag reminders_new_queue after deploying. To roll back, turn the flag off; no data changes are needed.",High,Done,3.2.0,internal-only,
+45,BOOK-45,Story,Ask clients for feedback after a visit,"One question, sent the next morning.",Medium,To Do,,,
+46,BOOK-46,Story,Let clients choose a location first,Show the nearest branch at the top.,Medium,To Do,,,2
+47,BOOK-47,Story,Print a single appointment,Adds a Print button to the appointment panel.,Low,Done,3.1.0,,
+48,BOOK-48,Task,Replace the email provider keys,New keys are in the secrets store. The old ones stop working on January 31.,High,Done,3.2.0,internal-only,
+49,BOOK-49,Sub-task,Free the time when an outside event is deleted,Deleting the event in Google Calendar or Outlook opens the slot again at the next sync.,Medium,Done,,,12
+50,BOOK-50,Sub-task,Show when the calendar last synced,Profile > Calendars shows the last sync time and any error.,Low,Done,3.2.0,,12

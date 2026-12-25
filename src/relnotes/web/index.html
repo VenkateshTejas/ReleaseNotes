@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release notes from Jira and Confluence</title>
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<main id="connect" class="connect">
+  <div class="pitch">
+    <h1>Release notes, written from your Jira&nbsp;tickets</h1>
+    <p>Connect your site and pick a release. You get one version for customers and one for your team, saved in Confluence as drafts for you to review.</p>
+    <button type="button" class="primary" id="use-sample">Try the sample company</button>
+    <p class="hint">Fernway is a made-up company with four products. You don't need an account.</p>
+  </div>
+
+  <form id="connect-form" class="panel" novalidate>
+    <h2>Connect your site</h2>
+    <div id="saved" hidden>
+      <button type="button" id="use-saved"></button>
+      <p class="hint">Uses the sign-in details from your .env file.</p>
+    </div>
+    <label for="site">Site address</label>
+    <input id="site" name="site" placeholder="your-team.atlassian.net" autocomplete="off" spellcheck="false">
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" autocomplete="off">
+    <label for="token">API token</label>
+    <input id="token" name="token" type="password" autocomplete="off" aria-describedby="token-hint">
+    <p class="hint" id="token-hint">Create a token without scopes in your <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noreferrer">Atlassian account</a>. It stays in this app's memory until you close the app.</p>
+    <button type="submit">Connect Jira and Confluence</button>
+    <p class="error" id="connect-error" role="alert"></p>
+  </form>
+</main>
+
+<div id="work" hidden>
+  <header class="bar">
+    <p><strong id="site-name"></strong> <span id="sample-tag" hidden><span class="tag">Sample company</span> <a href="/sample/jira" target="_blank">Open the sample Jira</a> <a href="/sample/confluence" target="_blank">Open the sample Confluence</a></span></p>
+    <button type="button" class="quiet" id="disconnect">Change connection</button>
+  </header>
+
+  <form id="release-form" class="setup">
+    <div class="fields">
+      <div><label for="project">Jira project</label><select id="project"></select></div>
+      <div><label for="version">Release</label><select id="version"></select></div>
+      <div><label for="space">Confluence space for drafts</label><select id="space"></select></div>
+      <button type="submit" class="primary" id="write">Write release notes</button>
+    </div>
+    <details id="options">
+      <summary>Add tickets and pages, or keep some internal</summary>
+      <div class="fields">
+        <div><label for="tickets">Extra tickets</label><textarea id="tickets" rows="2" placeholder="ABC-12, ABC-15" spellcheck="false"></textarea></div>
+        <div><label for="pages">Extra Confluence pages</label><textarea id="pages" rows="2" placeholder="One link per line" spellcheck="false"></textarea></div>
+        <div><label for="labels">Labels that keep a ticket internal</label><input id="labels" spellcheck="false"></div>
+      </div>
+    </details>
+    <div class="auto">
+      <label class="switch"><input type="checkbox" id="auto"> Write drafts automatically when a version is released in Jira</label>
+      <div id="auto-on" hidden>
+        <p class="hint" id="auto-status"></p>
+        <button type="button" id="release-sample" hidden></button>
+      </div>
+      <ul id="auto-list" role="status"></ul>
+    </div>
+    <p class="error" id="release-error" role="alert"></p>
+  </form>
+
+  <main id="result" class="result" hidden>
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Tickets</h2>
+      <p class="hint" id="sources-hint">Select a ticket to see what was written from it.</p>
+      <ul id="ticket-list"></ul>
+      <h2>Confluence pages read</h2>
+      <ul id="page-list" class="pages"></ul>
+      <ul id="warnings" class="warnings"></ul>
+    </section>
+
+    <article class="sheet external" data-audience="external" aria-labelledby="external-title">
+      <header>
+        <h2 id="external-title">For customers</h2>
+        <button type="button" class="send" disabled>Create draft in Confluence</button>
+        <p class="status" role="status"></p>
+      </header>
+      <div class="page"></div>
+    </article>
+
+    <article class="sheet internal" data-audience="internal" aria-labelledby="internal-title">
+      <header>
+        <h2 id="internal-title">For your team</h2>
+        <button type="button" class="send" disabled>Create draft in Confluence</button>
+        <p class="status" role="status"></p>
+      </header>
+      <div class="page"></div>
+    </article>
+  </main>
+</div>
+
+</body>
+</html>

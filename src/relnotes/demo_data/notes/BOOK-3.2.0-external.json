@@ -1,0 +1,78 @@
+{
+  "summary": "Fernway Booking 3.2.0 lets clients move their own appointments from the confirmation email, so they don't have to call. Staff calendars in Google Calendar and Outlook now sync both ways, and clients can join a waiting list when a day is full. This release also fixes double bookings, reminder emails sent an hour early after the clocks change, and several other bugs.",
+  "new_features": [
+    {
+      "title": "Clients can reschedule their own appointments",
+      "description": "The confirmation email now has a Change appointment link that shows the free times for the same service and staff member, and the client gets a new confirmation after choosing one. You can set how late a change is allowed in Settings > Booking rules (the default is 24 hours before the appointment), and after that the link asks the client to call. The staff member gets an email with the old and new times and can turn these emails off in their profile. Group bookings can't be moved online yet.",
+      "tickets": [
+        "BOOK-1",
+        "BOOK-19",
+        "BOOK-4",
+        "BOOK-28"
+      ]
+    },
+    {
+      "title": "Two-way calendar sync",
+      "description": "Appointments already copied to Google Calendar and Outlook, and now an event added in those calendars also blocks that time in Booking. Deleting the event frees the time again, and changes arrive within five minutes. Staff connect their calendar in Profile > Calendars, which also shows when it last synced and any error.",
+      "tickets": [
+        "BOOK-12",
+        "BOOK-49",
+        "BOOK-50"
+      ]
+    },
+    {
+      "title": "Waiting list for fully booked days",
+      "description": "Clients can join a waiting list when a day is full. If a slot opens, the first person on the list gets an email and has two hours to take it.",
+      "tickets": [
+        "BOOK-16"
+      ]
+    },
+    {
+      "title": "Export appointments to a spreadsheet",
+      "description": "Reports > Appointments now has an Export button that saves the filtered list as a CSV file, up to 10,000 rows. Only managers can see the button.",
+      "tickets": [
+        "BOOK-8"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Faster week view for large teams",
+      "description": "For teams with 40 or more staff, the week view now opens in under 1 second. It used to take about 6 seconds.",
+      "tickets": [
+        "BOOK-39"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "Double bookings when two clients chose the same time",
+      "description": "If two clients confirmed the same time within about a second of each other, both bookings went through. Now the second client is asked to choose another time.",
+      "tickets": [
+        "BOOK-32"
+      ]
+    },
+    {
+      "title": "Reminder emails sent an hour early after the clocks change",
+      "description": "For up to a week after a clock change, reminders for appointments were sent an hour early. This affected clients in the US and Europe. Reminders now go out at the right time.",
+      "tickets": [
+        "BOOK-9"
+      ]
+    },
+    {
+      "title": "Phone numbers with a country code were rejected",
+      "description": "The booking form now accepts phone numbers that start with + and saves the country code.",
+      "tickets": [
+        "BOOK-26"
+      ]
+    },
+    {
+      "title": "Price missing from the printed day sheet",
+      "description": "The price column on the printed day sheet was blank for services with more than one price. It now shows the price.",
+      "tickets": [
+        "BOOK-13"
+      ]
+    }
+  ],
+  "known_issues": []
+}

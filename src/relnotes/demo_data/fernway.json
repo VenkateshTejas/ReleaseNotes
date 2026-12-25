@@ -1,0 +1,108 @@
+{
+  "projects": {
+    "BOOK": {
+      "name": "Fernway Booking",
+      "versions": [
+        {
+          "name": "3.1.0",
+          "date": "2026-11-12",
+          "released": true
+        },
+        {
+          "name": "3.2.0",
+          "date": "2027-01-15",
+          "released": false
+        },
+        {
+          "name": "3.3.0",
+          "date": null,
+          "released": false
+        }
+      ]
+    },
+    "PAY": {
+      "name": "Fernway Payments",
+      "versions": [
+        {
+          "name": "1.7.0",
+          "date": "2026-11-12",
+          "released": true
+        },
+        {
+          "name": "1.8.0",
+          "date": "2027-01-15",
+          "released": false
+        },
+        {
+          "name": "1.9.0",
+          "date": null,
+          "released": false
+        }
+      ]
+    },
+    "MOB": {
+      "name": "Fernway Mobile",
+      "versions": [
+        {
+          "name": "5.0.0",
+          "date": "2026-11-12",
+          "released": true
+        },
+        {
+          "name": "5.1.0",
+          "date": "2027-01-15",
+          "released": false
+        },
+        {
+          "name": "5.2.0",
+          "date": null,
+          "released": false
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "90201",
+      "title": "Client rescheduling: how it works",
+      "project": "BOOK",
+      "ticket": "Online rescheduling for clients",
+      "body": "<p>Clients can move an appointment from the link in their confirmation email. They don't need an account.</p><ul><li>They can choose any free time for the same service and staff member.</li><li>The business sets how late a change is allowed. The default is 24 hours before the appointment.</li><li>After that time, the link shows the business's phone number instead.</li><li>A client can move the same appointment up to three times.</li><li>Group bookings can't be moved online yet.</li></ul><p>Support: if a client says the link doesn't work, check the time limit in Settings &gt; Booking rules first.</p>"
+    },
+    {
+      "id": "90202",
+      "title": "Reminder queue: rollout plan",
+      "project": "BOOK",
+      "ticket": "Move reminder jobs to the new queue",
+      "body": "<p>Internal only. Owner: platform team.</p><ol><li>Deploy the release with the flag <code>reminders_new_queue</code> off.</li><li>Turn the flag on for our own account and wait for one reminder to arrive.</li><li>Turn it on for everyone.</li><li>Watch the failed jobs chart for one hour.</li></ol><p>To roll back, turn the flag off. Reminders already in the new queue will still be sent.</p>"
+    },
+    {
+      "id": "90203",
+      "title": "Partial refunds: rules and limits",
+      "project": "PAY",
+      "ticket": "Partial refunds",
+      "body": "<ul><li>Staff can refund any amount up to what is left on the payment.</li><li>A payment can be refunded in several parts.</li><li>Card refunds take 5 to 10 days to reach the client.</li><li>Cash payments can be marked as refunded, but no money moves.</li><li>Payments older than 180 days can't be refunded to a card.</li><li>Businesses can ask for a manager's approval above an amount they choose. This is off by default.</li></ul><p>Support: the old advice to refund in full and charge again no longer applies.</p>"
+    },
+    {
+      "id": "90204",
+      "title": "Payment gateway: rollout plan",
+      "project": "PAY",
+      "ticket": "Send test payments through the new gateway",
+      "body": "<p>Internal only. Owner: payments team.</p><ul><li>In 1.8.0 only test payments use the new gateway. The flag <code>gateway_v2</code> stays off for customers.</li><li>Live payments start in a later release with 1 percent of traffic.</li><li>The contract with the old gateway ends in June, so live payments must move by the end of May.</li></ul><p>To roll back, turn off <code>gateway_v2</code>.</p>"
+    },
+    {
+      "id": "90205",
+      "title": "Offline mode: what works",
+      "project": "MOB",
+      "ticket": "Offline mode",
+      "body": "<p>The app saves today's appointments and the next two days each time it connects.</p><table><tbody><tr><th>Without a connection</th><th>Works</th></tr><tr><td>See appointments and client details</td><td>Yes</td></tr><tr><td>Write notes</td><td>Yes, sent when the app reconnects</td></tr><tr><td>Create or move an appointment</td><td>No</td></tr><tr><td>Take a payment</td><td>No</td></tr></tbody></table><p>If two people edit the same note, the app keeps both versions.</p>"
+    },
+    {
+      "id": "90206",
+      "title": "Android certificate: release steps",
+      "project": "MOB",
+      "ticket": "Sign Android builds with the new certificate",
+      "body": "<p>Internal only. Owner: mobile team.</p><ol><li>Copy the new certificate file to both build machines before the release build.</li><li>Build the app and check its signature.</li><li>Upload it to the internal test track first.</li></ol><p>The old certificate ends on February 28, 2027. There is no way to roll back after that date.</p>"
+    }
+  ]
+}

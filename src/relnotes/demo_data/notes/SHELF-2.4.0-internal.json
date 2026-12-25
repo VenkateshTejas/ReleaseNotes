@@ -1,0 +1,72 @@
+{
+  "summary": "Shelfmark 2.4.0 lets stock managers edit up to 500 items at once and adds an optional daily email for items below their reorder level. Search is faster on large catalogues, and two bugs are fixed: lost leading zeros in CSV exports and the wrong camera opening on some Android phones. Session storage moves from Postgres to Redis, which signs every user out once at deploy.",
+  "new_features": [
+    {
+      "title": "Bulk edit from the inventory list",
+      "description": "Stock managers can select up to 500 items in the inventory list and change their location, supplier or reorder level together. A summary appears before saving, and the change can be undone for 10 minutes afterwards.",
+      "tickets": [
+        "SHELF-201"
+      ]
+    },
+    {
+      "title": "Low-stock email alerts",
+      "description": "Users can turn on one email a day, sent at 08:00 in the account's time zone, that lists every item below its reorder level. Alerts are off by default, skip items without a reorder level and run behind the flag low_stock_email. Each email has a one-click unsubscribe link, and each send is logged in alert_send_log.",
+      "tickets": [
+        "SHELF-202",
+        "SHELF-203"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Faster item search on large catalogues",
+      "description": "Search took about 6 seconds on catalogues above 50,000 items and now takes under 1 second on the 80,000-item test catalogue. The gain comes from a new trigram index on items.name and items.sku.",
+      "tickets": [
+        "SHELF-204"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "CSV export keeps leading zeros in SKUs",
+      "description": "A SKU such as 00417 was exported as 417, so re-importing the file created duplicate items. SKUs are now quoted as text in the export. Files exported before this release still have the problem.",
+      "tickets": [
+        "SHELF-205"
+      ]
+    },
+    {
+      "title": "Barcode scanner uses the rear camera on Android",
+      "description": "On Android phones that list the front camera first, the scanner opened that camera. It now prefers the rear camera.",
+      "tickets": [
+        "SHELF-206"
+      ]
+    }
+  ],
+  "known_issues": [],
+  "technical_changes": [
+    {
+      "title": "Session storage moved from Postgres to Redis",
+      "description": "Sessions are now stored in the redis-sessions cluster instead of Postgres, selected with SESSION_STORE=redis. All users are signed out once when this deploys.",
+      "tickets": [
+        "SHELF-207"
+      ]
+    }
+  ],
+  "support_notes": [
+    "Every user is signed out once when this release deploys, so expect questions about unexpected sign-outs. If the session change is rolled back, everyone is signed out again.",
+    "CSV files exported before this release still have SKUs without their leading zeros, and re-importing one can create duplicate items. Customers should export a new file and use that instead.",
+    "Low-stock emails are off by default. Each user turns them on in Settings > Notifications.",
+    "If a customer says an item is missing from a low-stock email, check that it has a reorder level. Items without one are ignored.",
+    "To check whether a low-stock email was sent, look in alert_send_log.",
+    "Bulk edit covers location, supplier and reorder level only, with a limit of 500 items at a time. Undo is available for 10 minutes after saving.",
+    "Bulk edit is not in the mobile app. The product brief plans it for a later release."
+  ],
+  "deployment_notes": [
+    "Before deploying, check that the redis-sessions cluster is healthy.",
+    "Deploy with SESSION_STORE=redis. Everyone is signed out once.",
+    "After the deploy, enable the flag low_stock_email for all accounts. Users still have to turn the emails on themselves.",
+    "The release adds a trigram index on items.name and items.sku.",
+    "To roll back session storage, set SESSION_STORE=postgres and redeploy. Everyone is signed out again.",
+    "To stop all low-stock emails, turn off the flag low_stock_email."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "summary": "Fernway Booking 3.1.0 lets staff book weekly or monthly appointment series in one step, give each service its own colour in the calendar, and print a single appointment. It also makes the booking page lighter by compressing its images, and fixes two bugs: holiday hours being ignored on the booking page and a wrong month name in Spanish emails.",
+  "new_features": [
+    {
+      "title": "Repeat appointments",
+      "description": "Staff can book a weekly or monthly series of appointments in one step instead of booking each one separately.",
+      "tickets": [
+        "BOOK-11"
+      ]
+    },
+    {
+      "title": "Colour-coded services in the calendar",
+      "description": "Each service can have its own colour in the calendar.",
+      "tickets": [
+        "BOOK-14"
+      ]
+    },
+    {
+      "title": "Print a single appointment",
+      "description": "The appointment panel now has a Print button for printing one appointment.",
+      "tickets": [
+        "BOOK-47"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Compressed images on the booking page",
+      "description": "Images on the booking page are now compressed, which cuts the page size in half.",
+      "tickets": [
+        "BOOK-35"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "Holiday hours now respected on the booking page",
+      "description": "Clients could book appointments on days marked as closed because the booking page ignored holiday hours. The booking page now follows holiday hours.",
+      "tickets": [
+        "BOOK-38"
+      ]
+    },
+    {
+      "title": "Correct month names in Spanish emails",
+      "description": "Spanish emails showed the wrong month name, for example March appeared as May. Month names are now correct.",
+      "tickets": [
+        "BOOK-41"
+      ]
+    }
+  ],
+  "known_issues": [],
+  "technical_changes": [],
+  "support_notes": [
+    "Staff can now book a weekly or monthly appointment series in one step.",
+    "Each service can have its own colour in the calendar.",
+    "The appointment panel has a new Print button for printing one appointment.",
+    "Clients can no longer book on days marked as closed in holiday hours. Customers who reported bookings on closed days should find this fixed. Bookings made on those days before this release may still need to be checked by hand.",
+    "Spanish emails now show the correct month name. Before this fix, March was shown as May.",
+    "The booking page should load faster now that its page size has been cut in half."
+  ],
+  "deployment_notes": []
+}

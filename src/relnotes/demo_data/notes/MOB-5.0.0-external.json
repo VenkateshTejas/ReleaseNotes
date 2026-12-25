@@ -1,0 +1,52 @@
+{
+  "summary": "Fernway Mobile 5.0.0 lets you take payments and contact clients straight from the app. The app download is also smaller, and you no longer have to sign in again after every update. This release also fixes search for names with accents and an extra space under the keyboard.",
+  "new_features": [
+    {
+      "title": "Take payments in the app",
+      "description": "You can now take a payment directly in the app. It works with the small card reader.",
+      "tickets": [
+        "MOB-20"
+      ]
+    },
+    {
+      "title": "Call or text a client from an appointment",
+      "description": "Tap a client's phone number in an appointment to call or text them.",
+      "tickets": [
+        "MOB-9"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Smaller app download",
+      "description": "The app download is now 61 MB, down from 92 MB.",
+      "tickets": [
+        "MOB-41"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "No more signing in after every update",
+      "description": "Updating the app used to sign you out, so you had to enter your password again after each update. You now stay signed in.",
+      "tickets": [
+        "MOB-44"
+      ]
+    },
+    {
+      "title": "Search finds names with accents",
+      "description": "Searching for a name without accents now also finds the accented spelling. For example, searching Zoe also finds the accented spelling of that name.",
+      "tickets": [
+        "MOB-38"
+      ]
+    },
+    {
+      "title": "Extra space under the keyboard",
+      "description": "We removed an extra space that showed up under the keyboard on phones with a notch.",
+      "tickets": [
+        "MOB-17"
+      ]
+    }
+  ],
+  "known_issues": []
+}

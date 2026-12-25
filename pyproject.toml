@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relnotes"
+version = "0.1.0"
+description = "Drafts internal and external release notes in Confluence from Jira tickets and Confluence pages"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2,<3",
+    "flask>=3",
+    "httpx2>=2",
+    "pydantic>=2",
+    "python-dotenv>=1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+relnotes = "relnotes.cli:main"
+relnotes-app = "relnotes.app:main"
+relnotes-watch = "relnotes.watch:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+relnotes = ["demo_data/*", "demo_data/notes/*", "web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

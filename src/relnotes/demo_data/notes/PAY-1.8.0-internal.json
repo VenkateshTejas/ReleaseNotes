@@ -1,0 +1,117 @@
+{
+  "summary": "Fernway Payments 1.8.0 lets staff refund part of a payment, take deposits at booking, save client cards for later and send invoices in the client's language. It also speeds up the payments list for large accounts and fixes invoice rounding, early payment link expiry and payout report dates. Behind the scenes, test payments now go through the new gateway (flag gateway_v2, off for customers) and gateway responses are kept for 90 days.",
+  "new_features": [
+    {
+      "title": "Partial refunds",
+      "description": "Staff can now refund part of a payment instead of refunding it all and charging again. Open a payment, choose Refund and enter any amount up to what is left. A payment can be refunded in several parts until nothing is left. Card refunds take 5 to 10 days to reach the client, cash payments can be marked as refunded but no money moves, and payments older than 180 days can't be refunded to a card. The client's receipt lists each refund with its date and the amount left.",
+      "tickets": [
+        "PAY-1",
+        "PAY-27",
+        "PAY-6"
+      ]
+    },
+    {
+      "title": "Manager approval for large refunds",
+      "description": "Businesses can require a manager's approval for refunds above an amount they choose. The limit is set in Settings > Refunds and is off by default.",
+      "tickets": [
+        "PAY-48"
+      ]
+    },
+    {
+      "title": "Deposits at booking",
+      "description": "Businesses can take a deposit when a client books, set per service as a fixed amount or a percentage. The deposit comes off the final bill. If the client cancels in time, the deposit is refunded automatically.",
+      "tickets": [
+        "PAY-5"
+      ]
+    },
+    {
+      "title": "Saved cards",
+      "description": "Clients can save a card when they pay and use it again later, both on payment links and at the desk. The save box is not ticked by default, and the date the client agreed is stored. Clients can remove a saved card using the link at the bottom of every receipt.",
+      "tickets": [
+        "PAY-33",
+        "PAY-50",
+        "PAY-49"
+      ]
+    },
+    {
+      "title": "Invoices in the client's language",
+      "description": "Invoices can be sent in the language chosen on the client's profile. English, Spanish, French and German are available.",
+      "tickets": [
+        "PAY-25"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Faster payments list",
+      "description": "The payments list loads faster for large accounts. Accounts with more than 50,000 payments used to wait about 8 seconds and now wait about 1 second.",
+      "tickets": [
+        "PAY-28"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "Invoice total off by a cent with two tax rates",
+      "description": "Invoices with two tax rates could show a total that was off by a cent because each line was rounded before adding up. Now only the total is rounded. Invoices created before this release are not changed.",
+      "tickets": [
+        "PAY-17"
+      ]
+    },
+    {
+      "title": "Payment links expiring too early",
+      "description": "Payment links stopped working after 24 hours. They now stay valid for 7 days, as intended.",
+      "tickets": [
+        "PAY-19"
+      ]
+    },
+    {
+      "title": "Late payments on the wrong day in the payout report",
+      "description": "Payments made after 11 pm could appear on the wrong day in the payout report because the report used UTC. It now uses the business's time zone.",
+      "tickets": [
+        "PAY-41"
+      ]
+    }
+  ],
+  "known_issues": [],
+  "technical_changes": [
+    {
+      "title": "Test payments through the new gateway",
+      "description": "Test payments can now go through the new payment gateway, behind the feature flag gateway_v2. The flag is off for every customer in this release, so live payments still use the current gateway.",
+      "tickets": [
+        "PAY-13"
+      ]
+    },
+    {
+      "title": "Gateway responses kept for 90 days",
+      "description": "Payment gateway responses are now stored for 90 days. Card numbers are removed before anything is stored.",
+      "tickets": [
+        "PAY-38"
+      ]
+    }
+  ],
+  "support_notes": [
+    "The old advice to refund in full and charge again no longer applies. Staff can refund part of a payment, in several parts, up to the amount left.",
+    "Clients asking where a card refund is should allow 5 to 10 days for it to arrive.",
+    "Cash payments can be marked as refunded, but no money moves. The business must return the cash itself.",
+    "Payments older than 180 days can't be refunded to a card.",
+    "Refunding to a gift card is not available in 1.8.0. It is planned for 1.9.0.",
+    "If staff can't finish a large refund, check whether a manager approval limit is set in Settings > Refunds. It is off by default.",
+    "Deposits are set per service as a fixed amount or a percentage, come off the final bill, and are refunded automatically if the client cancels in time.",
+    "Saving a card is opt-in. The box is not ticked for the client, and the date they agreed is stored. Clients can remove a saved card using the link at the bottom of any receipt.",
+    "Invoice language is chosen on the client's profile. Only English, Spanish, French and German are available.",
+    "Invoices with two tax rates that were a cent off are not corrected retroactively. Only new invoices use the fixed rounding.",
+    "Payment links now last 7 days. Clients whose links stopped working after 24 hours can be sent a new link.",
+    "The payout report now groups payments by the business's time zone, so late-evening payments may show on a different day than they did in earlier reports.",
+    "Large accounts should see the payments list load in about 1 second instead of about 8."
+  ],
+  "deployment_notes": [
+    "Feature flag gateway_v2 must stay off for all customers in 1.8.0. Only test payments use the new gateway.",
+    "Rollback for the new gateway: turn off gateway_v2.",
+    "Gateway rollout plan (internal): live payments start in a later release with 1 percent of traffic. The old gateway contract ends in June, so live payments must move by the end of May.",
+    "The manager approval limit for refunds (Settings > Refunds) is off by default, so no configuration is needed at deploy.",
+    "Gateway responses are now kept for 90 days with card numbers removed before storage. Check that retention and redaction are working after deploy.",
+    "The invoice rounding fix applies only to new invoices. Existing invoices are not changed.",
+    "Refund to a gift card (PAY-32) is not part of this release and ships in 1.9.0."
+  ]
+}

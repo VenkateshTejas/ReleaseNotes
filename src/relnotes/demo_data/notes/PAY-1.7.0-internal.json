@@ -1,0 +1,64 @@
+{
+  "summary": "Fernway Payments 1.7.0 adds payment links, so clients can pay from home, and tipping at checkout. Invoices now show a reference number, and the Transactions section is now called Payments. Two bugs are fixed: duplicate receipts after a page refresh, and discounts being applied twice on edited invoices.",
+  "new_features": [
+    {
+      "title": "Payment links",
+      "description": "You can send a client a payment link by email so they can pay from home.",
+      "tickets": [
+        "PAY-12"
+      ]
+    },
+    {
+      "title": "Tips at checkout",
+      "description": "Clients can add a tip at checkout. They can pick one of three suggested amounts or enter their own.",
+      "tickets": [
+        "PAY-24"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Reference number on invoices",
+      "description": "Invoices now show a reference number at the top right.",
+      "tickets": [
+        "PAY-35"
+      ]
+    },
+    {
+      "title": "Transactions renamed to Payments",
+      "description": "The Transactions section is now called Payments, which is what customers already call it.",
+      "tickets": [
+        "PAY-44"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "Duplicate receipts after a page refresh",
+      "description": "Refreshing the page used to send a second receipt. Now only one receipt is sent for each payment.",
+      "tickets": [
+        "PAY-9"
+      ]
+    },
+    {
+      "title": "Discount applied twice on edited invoices",
+      "description": "Editing an invoice used to add its discount again. The discount is no longer added a second time when an invoice is edited.",
+      "tickets": [
+        "PAY-18"
+      ]
+    }
+  ],
+  "known_issues": [],
+  "technical_changes": [],
+  "support_notes": [
+    "Transactions is now called Payments. Customers may ask where Transactions went, so point them to Payments.",
+    "Customers can now send a payment link by email so a client can pay from home.",
+    "Checkout now offers a tip step with three suggested amounts or a custom amount. Customers may ask about it.",
+    "Invoices now show a reference number at the top right.",
+    "Refreshing the page no longer sends a second receipt. Each payment gets one receipt.",
+    "Editing an invoice no longer adds the discount again. The tickets don't say whether invoices edited before this release are corrected, so check the totals if a customer reports a wrong one."
+  ],
+  "deployment_notes": [
+    "The tickets don't mention any migrations, feature flags, configuration changes, required order of steps or rollback steps for this release."
+  ]
+}

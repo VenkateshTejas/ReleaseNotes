@@ -1,0 +1,80 @@
+{
+  "summary": "Shelfmark 2.4.0 adds bulk editing in the inventory list and optional daily low-stock emails, and makes item search much faster on large catalogues. It also fixes CSV exports that dropped leading zeros from SKUs, the Android barcode scanner opening the wrong camera, and wrong times in scheduled report emails. Session storage moves from Postgres to Redis, which signs every user out once when the release deploys.",
+  "new_features": [
+    {
+      "title": "Bulk edit in the inventory list",
+      "description": "Stock managers can select up to 500 items with checkboxes in the inventory list and change their location, supplier or reorder level together. A summary appears for confirmation before saving, and the change can be undone for 10 minutes afterwards.",
+      "tickets": [
+        "SHELF-201"
+      ]
+    },
+    {
+      "title": "Low-stock email alerts",
+      "description": "Users can get one email a day, at 08:00 in the account's time zone, listing every item below its reorder level; items without a reorder level are ignored. Alerts are off by default, and each user turns them on in Settings > Notifications once the low_stock_email flag is enabled. Every email has a one-click unsubscribe link, and each send is logged in alert_send_log.",
+      "tickets": [
+        "SHELF-202",
+        "SHELF-203"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Faster item search on large catalogues",
+      "description": "Search on catalogues above 50,000 items took about 6 seconds. With a new trigram index on items.name and items.sku, it measured under 1 second on the 80,000-item test catalogue.",
+      "tickets": [
+        "SHELF-204"
+      ]
+    }
+  ],
+  "bug_fixes": [
+    {
+      "title": "CSV export keeps leading zeros in SKUs",
+      "description": "SKUs lost their leading zeros on export (00417 became 417), so re-importing the file created duplicate items. The export now quotes SKUs as text. Files exported before 2.4.0 still have the problem and need to be exported again.",
+      "tickets": [
+        "SHELF-205"
+      ]
+    },
+    {
+      "title": "Barcode scanner uses the rear camera on Android",
+      "description": "On Android phones that list the front camera first, the scanner opened that camera. It now prefers the rear camera.",
+      "tickets": [
+        "SHELF-206"
+      ]
+    },
+    {
+      "title": "Correct time zone in scheduled report emails",
+      "description": "Scheduled report emails showed times in UTC instead of the account's time zone. The fix first went out as a hotfix on the 2.3 branch and is now merged into 2.4.",
+      "tickets": [
+        "SHELF-198"
+      ]
+    }
+  ],
+  "known_issues": [],
+  "technical_changes": [
+    {
+      "title": "Session storage moved from Postgres to Redis",
+      "description": "Sessions are now stored in the redis-sessions cluster, selected with SESSION_STORE=redis. All users are signed out once when the release deploys.",
+      "tickets": [
+        "SHELF-207"
+      ]
+    }
+  ],
+  "support_notes": [
+    "Customers may ask why they were signed out. Everyone is signed out once when 2.4.0 deploys and needs to sign in again.",
+    "If a customer re-imported a CSV file with missing leading zeros, they should delete the duplicate items, export again on 2.4.0 and import the new file.",
+    "CSV files exported before 2.4.0 still have SKUs without their leading zeros. Customers should export again instead of importing an old file.",
+    "Low-stock emails are off by default. Each user turns them on in Settings > Notifications, and the low_stock_email flag must also be enabled.",
+    "If a customer says an item is missing from a low-stock email, check that it has a reorder level. Items without one are ignored.",
+    "To check whether a low-stock email was sent, look in alert_send_log.",
+    "Bulk edit covers location, supplier and reorder level only, for up to 500 items at a time. It can be undone for 10 minutes after saving.",
+    "Bulk edit is not available in the mobile app. It is planned for a later release."
+  ],
+  "deployment_notes": [
+    "Before deploying, check that the redis-sessions cluster is healthy.",
+    "Deploy with SESSION_STORE=redis. All users are signed out once.",
+    "After the deploy, enable the low_stock_email flag for all accounts. Users still have to turn alerts on themselves.",
+    "The release adds a trigram index on items.name and items.sku.",
+    "To roll back session storage, set SESSION_STORE=postgres and redeploy. All users are signed out again.",
+    "To stop all low-stock emails, turn off the low_stock_email flag."
+  ]
+}
