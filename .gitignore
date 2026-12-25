@@ -1,6 +1,7 @@
 .venv/
 .env
 out/
+site/
 .relnotes-watch.json*
 __pycache__/
 *.egg-info/

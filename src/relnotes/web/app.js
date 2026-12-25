@@ -35,6 +35,7 @@ const KINDS = {
 const kind = () => document.querySelector("[name=kind]:checked").value;
 
 async function call(path, data) {
+  if (window.website) return window.website(path, data); // the public website has no app behind it
   let response;
   try {
     response = await fetch(`/api/${path}`, {
@@ -83,7 +84,7 @@ async function connect(data, button) {
     stopWatching();
     $("auto-list").replaceChildren();
     $("auto").disabled = !spaces.length;
-    $("token").value = "";
+    if ($("token")) $("token").value = "";
     $("site-name").textContent = site.site;
     $("sample-tag").hidden = !site.sample;
     fill($("project"), site.projects.map((p) => [p.key, `${p.name} (${p.key})`, p.name]));
@@ -167,8 +168,8 @@ function longDate(value) {
 }
 
 $("use-sample").addEventListener("click", (e) => connect({ kind: "sample" }, e.currentTarget));
-$("use-saved").addEventListener("click", (e) => connect({ kind: "saved" }, e.currentTarget));
-$("connect-form").addEventListener("submit", (e) => {
+$("use-saved")?.addEventListener("click", (e) => connect({ kind: "saved" }, e.currentTarget));
+$("connect-form")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const { site, email, token } = Object.fromEntries(new FormData(e.currentTarget));
   connect({ kind: "new", site, email, token }, e.submitter);
@@ -492,10 +493,12 @@ function showCreated(status, url, lead) {
   status.append(link);
 }
 
-fetch("/api/start")
-  .then((r) => r.json())
-  .then(({ saved_site: site }) => {
-    if (!site) return;
-    $("use-saved").textContent = `Connect to ${site.replace("https://", "")}`;
-    $("saved").hidden = false;
-  });
+if (!window.website) {
+  fetch("/api/start")
+    .then((r) => r.json())
+    .then(({ saved_site: site }) => {
+      if (!site) return;
+      $("use-saved").textContent = `Connect to ${site.replace("https://", "")}`;
+      $("saved").hidden = false;
+    });
+}

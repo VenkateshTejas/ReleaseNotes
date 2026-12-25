@@ -15,11 +15,16 @@ Connect a Jira and Confluence site and choose what to write:
 
 Everything is saved in Confluence as an unpublished draft. A person reviews and publishes it.
 
+**[Try it in your browser](https://venkateshtejas.github.io/ReleaseNotes/)** with a sample company.
+There's nothing to install or sign in to.
+
 ![The app showing a release's tickets beside the customer and team release notes](docs/app.jpg)
 
 ## Try it
 
-You need Python 3.10 or later. The sample company needs no accounts.
+The [website](https://venkateshtejas.github.io/ReleaseNotes/) has the sample company only. To run the
+tool itself, and later connect your own Jira, you need Python 3.10 or later. The sample company is
+built in and needs no accounts.
 
 ```bash
 git clone https://github.com/VenkateshTejas/ReleaseNotes.git
@@ -180,6 +185,11 @@ Confluence  ───┘                 └─ minus internal ones ─► Claud
 | `cli.py`, `report_cli.py` | Command line |
 | `demo.py`, `demo_data/` | Sample company, also used by the tests |
 | `sample_pages.py` | The sample's Jira and Confluence pages |
+| `website/` | Turns the sample company into the public website |
+
+The website is the same page with no app behind it. `website/build_site.py` asks the real app
+everything a visitor can ask about the sample company and saves the answers as files. When the project
+changes, GitHub runs the tests, builds the website again and publishes it.
 
 ## Using it across a company
 

@@ -33,3 +33,4 @@ relnotes = ["demo_data/*", "demo_data/notes/*", "web/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["website"]

@@ -49,7 +49,7 @@ def confluence(site: FakeSite) -> str:
     return _document("All pages", "Sample Confluence", f"""
 <h1>All pages</h1>
 <h2>Drafts created by the app</h2>
-{_links(reversed(drafts)) if drafts else none}
+<div id="drafts">{_links(reversed(drafts)) if drafts else none}</div>
 <h2>Pages the tickets link to</h2>
 {_links(pages)}""")
 
