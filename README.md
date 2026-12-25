@@ -14,6 +14,8 @@ Confluence as unpublished drafts. A person reviews and publishes them.
 You need Python 3.10 or later. The sample company needs no accounts.
 
 ```bash
+git clone https://github.com/VenkateshTejas/ReleaseNotes.git
+cd ReleaseNotes
 python3 -m venv .venv
 .venv/bin/pip install -e .
 .venv/bin/relnotes-app
