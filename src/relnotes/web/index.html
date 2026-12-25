@@ -6,6 +6,7 @@
 <title>Release notes and reports from Jira and Confluence</title>
 <link rel="stylesheet" href="app.css">
 <script src="app.js" defer></script>
+<script src="tour.js" defer></script>
 </head>
 <body>
 
@@ -38,7 +39,10 @@
 <div id="work" hidden>
   <header class="bar">
     <p><strong id="site-name"></strong> <span id="sample-tag" hidden><span class="tag">Sample company</span> <a href="/sample/jira" target="_blank">Open the sample Jira</a> <a href="/sample/confluence" target="_blank">Open the sample Confluence</a></span></p>
-    <button type="button" class="quiet" id="disconnect">Change connection</button>
+    <div class="bar-buttons">
+      <button type="button" class="quiet" id="show-tour">Show me around</button>
+      <button type="button" class="quiet" id="disconnect">Change connection</button>
+    </div>
   </header>
 
   <form id="release-form" class="setup">
@@ -115,6 +119,22 @@
     </article>
   </main>
 </div>
+
+<dialog id="tour" class="tour" aria-labelledby="tour-title" aria-describedby="tour-text">
+  <div class="shade"></div>
+  <div class="card">
+    <div id="tour-words" aria-live="polite">
+      <p class="hint" id="tour-count"></p>
+      <h2 id="tour-title"></h2>
+      <p id="tour-text"></p>
+    </div>
+    <div class="moves">
+      <button type="button" class="quiet" id="tour-skip">Skip tour</button>
+      <button type="button" id="tour-back">Back</button>
+      <button type="button" class="primary" id="tour-next" autofocus>Next</button>
+    </div>
+  </div>
+</dialog>
 
 </body>
 </html>

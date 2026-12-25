@@ -31,6 +31,12 @@ def test_there_is_nowhere_to_enter_sign_in_details(site):
     assert not re.search(r"password|api token|type=\"email\"", page, re.IGNORECASE)
 
 
+def test_the_tour_can_be_skipped_and_played_again(site):
+    page = (site / "index.html").read_text()
+    assert (site / "tour.js").is_file()
+    assert "Skip tour</button>" in page and "Show me around</button>" in page
+
+
 def test_every_link_leads_to_a_file(site):
     checked = 0
     for file in site.rglob("*.html"):

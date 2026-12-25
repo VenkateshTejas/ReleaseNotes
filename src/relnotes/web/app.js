@@ -100,6 +100,7 @@ async function connect(data, button) {
     showKind();
     await loadVersions();
     $("version").focus();
+    offerTour();
   } catch (error) {
     $("connect-error").textContent = error.message;
   } finally {
@@ -196,8 +197,12 @@ document.querySelectorAll("[name=kind]").forEach((radio) => radio.addEventListen
 
 // Write
 
-$("release-form").addEventListener("submit", async (e) => {
+$("release-form").addEventListener("submit", (e) => {
   e.preventDefault();
+  writeDocument();
+});
+
+async function writeDocument() {
   const current = ++run;
   const chosen = kind();
   const button = $("write");
@@ -243,7 +248,7 @@ $("release-form").addEventListener("submit", async (e) => {
       button.textContent = KINDS[chosen].action;
     }
   }
-});
+}
 
 function showSheets(...audiences) {
   for (const [audience, sheet] of Object.entries(sheets)) sheet.hidden = !audiences.includes(audience);
@@ -347,13 +352,14 @@ function markUnused(keys) {
   }
 }
 
-function trace(button) {
+function trace(button, scroll = true) {
   const on = button.getAttribute("aria-pressed") !== "true";
   document.querySelectorAll(".ticket[aria-pressed]").forEach((b) => b.setAttribute("aria-pressed", String(on && b === button)));
   document.querySelectorAll(".lit").forEach((el) => el.classList.remove("lit"));
   if (!on) return;
   const items = [...document.querySelectorAll(".page [data-tickets]")].filter((el) => el.dataset.tickets.split(" ").includes(button.dataset.key));
   items.forEach((el) => el.classList.add("lit"));
+  if (!scroll) return;
   const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   items[0]?.scrollIntoView({ block: "center", behavior: smooth ? "smooth" : "auto" });
 }

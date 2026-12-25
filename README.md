@@ -35,7 +35,8 @@ python3 -m venv .venv
 ```
 
 Choose **Try the sample company**. Fernway is made up, with four products, 162 tickets, and stand-ins
-for Jira and Confluence that you can open and look around in.
+for Jira and Confluence that you can open and look around in. A short tour points out the buttons the
+first time. **Show me around** plays it again.
 
 1. Pick a product and a release, then choose **Write release notes**. Select any ticket to see what
    was written from it.

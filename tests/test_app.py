@@ -85,7 +85,7 @@ def test_other_websites_cannot_use_the_app(http):
 
 
 def test_page_and_assets_are_served(http):
-    for path in ("/", "/app.js", "/app.css"):
+    for path in ("/", "/app.js", "/tour.js", "/app.css"):
         assert http.get(path).status_code == 200
     assert http.get("/..%2Fapp.py").status_code == 404
 

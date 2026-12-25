@@ -37,7 +37,7 @@ def build(out: Path) -> None:
     shutil.rmtree(out, ignore_errors=True)
     (out / "answers").mkdir(parents=True)
     Recorder(out).run()
-    for file in (WEB / "app.css", WEB / "app.js", WEB / "sample.css", HERE / "website.js"):
+    for file in (WEB / "app.css", WEB / "app.js", WEB / "tour.js", WEB / "sample.css", HERE / "website.js"):
         shutil.copy(file, out)
     shutil.copy(HERE.parent / "docs" / "app.jpg", out / "preview.jpg")
 
