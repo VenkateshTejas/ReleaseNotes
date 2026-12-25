@@ -202,8 +202,9 @@ these are the next steps:
 
 ## Limits
 
-- Reading a live Jira and Confluence site, and writing all four documents with Claude Code, have been
-  tested. Creating drafts and writing through the Claude API have only been tested against stand-ins.
+- Tested on a live Jira and Confluence site: finding the tickets, writing all four documents with
+  Claude Code, and creating both release notes drafts. Automatic drafts and writing through the Claude
+  API have only been tested against stand-ins.
 - The leak check looks for ticket keys and links to your site. It can't recognise a code name or a
   customer's name, so read the customer version before publishing it.
 - A finished child with no fix version counts as part of its parent's release, even if it shipped
